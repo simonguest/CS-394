@@ -11,6 +11,10 @@ format:
     width: 1050
     height: 700
     margin: 0.15
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #ba1127 0%,  #850022 20%, #000000 100%)"
+  data-background-image: "../../theme/logos/DigiPen_Dragon_Shield_RGB_Black.png"
+  data-background-opacity: "0.3"
 logo: ../../theme/logos/DigiPen_RGB_Red.png
 ---
 
@@ -53,13 +57,13 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 
 ## Syllabus
 
-- [Syllabus on OneDrive](https://digipen824-my.sharepoint.com/:w:/g/personal/simon_guest_digipen_edu/IQDAYiVI08LMTaiWEhdq_j20AcJ8XmaTkdu4fQHdBJh86yQ?e=Cw9CTh){.external target="_blank"}
+- [Syllabus on OneDrive](https://digipen824-my.sharepoint.com/:w:/g/personal/simon_guest_digipen_edu/IQCQ7ACHBWt9Tr-PEDVsZKyWAde_0l-dd-xQVAHWC_l_-Ho?e=DSTB0I){.external target="_blank"}
 
 # What to Expect in Each Class
 
 ## Schedule
 
-- Every Friday (Curie); 2pm - 4.50pm
+- Every Friday (Curie); 9am - 11.50am
 - ~1.5 hours of lecture
 - ~1.5 hours for in-class hands-on lab time and assignments
 - Expectation of after-class work for assignments
@@ -69,11 +73,12 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 ## Schedule
 
 - Modules 1 through 4
-- Feb 6 is Founders Day, so no classes
+- Feb 5 is Founders Day, so no classes
 - Modules 5 through 8
-- Mar 9 - 13 is Spring Break
-- Weeks 9 through 14 - Final Project Work
-- Final presentations w/o Apr 20-24
+- Mar 1 - 5 is Spring Break
+- Module 9
+- Weeks 10 through 14 - Final Project Work
+- Final presentations w/o Apr 19-23
 
 ## During Class
 
@@ -121,7 +126,7 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 ## Tools
 
 - We will be introducing many tools
-  - Colab Pro, OpenRouter, Hugging Face, etc.
+  - Codetto, Colab Pro, OpenRouter, Hugging Face, Unsloth, RunPod, etc.
   - Most will be free
   - Expect to need about $25 in API credits throughout the semester
 
@@ -137,7 +142,7 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 
 ## Hardware
 
-- Will will be training SLMs (Small Language Models) later in the semester
+- Will will be training SLMs (Small Language Models) later in the semester (modules 7 and 8)
 - This training will require a decent GPU and VRAM
   - Colab Pro (CUDA)
   - Your own NVIDIA-based laptop (CUDA)
@@ -151,7 +156,7 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
   - Slides (current and prior lectures), Demo code, Resources, Rubrics, Assignments
   - I will repost assignments and rubrics on the Meta-Moodle. (Grades will also be in Moodle.)
 - Office Hours
-  - Thursdays 1pm - 3pm (On campus or virtually via Teams)
+  - Wednesdays 1pm - 5pm (by appointment)
 - Teams (CS394/594 combined channel)
   - Primary mechanism for updates, ask questions, request office hours, etc.
 
@@ -165,7 +170,7 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
   - Please try not to miss lectures
   - Ask for help if you need to catch up
 
-## New Course at DigiPen!
+## New-ish Course at DigiPen!
 
 - There may be some minor curriculum tweaks mid-flight
   - Especially for topics that need less/more time
@@ -179,3 +184,34 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 - But that's what makes it exciting!
 
 # Questions?
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Inter', sans-serif;
+}
+                                                                        
+.slide-background.blurred .slide-background-content {
+  filter: blur(8px);
+}
+.slide-background.darken .slide-background-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#title-slide h1, #title-slide h2, #title-slide p, #title-slide .author,
+#title-slide .quarto-title-author-name, #title-slide .quarto-title-authors {
+  color: white !important;
+}
+.justify {
+  text-align: center;
+}
+.white, .white h1, .white h2, .white h3, .white p, .white li {
+  color: white !important;
+}
+.red, .red h1, .red h2, .red h3, .red p, .red li {
+  color:  #8B0000 !important;
+}
+</style>
