@@ -5443,7 +5443,7 @@
     "href": "modules/00/slides.html#schedule",
     "title": "Welcome to CS-394/594!",
     "section": "Schedule",
-    "text": "Schedule\n\nEvery Friday (Curie); 2pm - 4.50pm\n~1.5 hours of lecture\n~1.5 hours for in-class hands-on lab time and assignments\nExpectation of after-class work for assignments\nNo structured lectures for the weeks of the final project (3 hours of in-class lab time)\n\nAlthough we may do mini-lectures for common topics",
+    "text": "Schedule\n\nEvery Friday (Curie); 9am - 11.50am\n~1.5 hours of lecture\n~1.5 hours for in-class hands-on lab time and assignments\nExpectation of after-class work for assignments\nNo structured lectures for the weeks of the final project (3 hours of in-class lab time)\n\nAlthough we may do mini-lectures for common topics",
     "crumbs": [
       "**Welcome**",
       "Slides"
@@ -5454,7 +5454,7 @@
     "href": "modules/00/slides.html#schedule-1",
     "title": "Welcome to CS-394/594!",
     "section": "Schedule",
-    "text": "Schedule\n\nModules 1 through 4\nFeb 6 is Founders Day, so no classes\nModules 5 through 8\nMar 9 - 13 is Spring Break\nWeeks 9 through 14 - Final Project Work\nFinal presentations w/o Apr 20-24",
+    "text": "Schedule\n\nModules 1 through 4\nFeb 5 is Founders Day, so no classes\nModules 5 through 8\nMar 1 - 5 is Spring Break\nModule 9\nWeeks 10 through 14 - Final Project Work\nFinal presentations w/o Apr 19-23",
     "crumbs": [
       "**Welcome**",
       "Slides"
@@ -5520,7 +5520,7 @@
     "href": "modules/00/slides.html#tools",
     "title": "Welcome to CS-394/594!",
     "section": "Tools",
-    "text": "Tools\n\nWe will be introducing many tools\n\nColab Pro, OpenRouter, Hugging Face, etc.\nMost will be free\nExpect to need about $25 in API credits throughout the semester",
+    "text": "Tools\n\nWe will be introducing many tools\n\nCodetto, Colab Pro, OpenRouter, Hugging Face, Unsloth, RunPod, etc.\nMost will be free\nExpect to need about $25 in API credits throughout the semester",
     "crumbs": [
       "**Welcome**",
       "Slides"
@@ -5542,7 +5542,7 @@
     "href": "modules/00/slides.html#hardware",
     "title": "Welcome to CS-394/594!",
     "section": "Hardware",
-    "text": "Hardware\n\nWill will be training SLMs (Small Language Models) later in the semester\nThis training will require a decent GPU and VRAM\n\nColab Pro (CUDA)\nYour own NVIDIA-based laptop (CUDA)\nPotential of using MLX for any Mac users",
+    "text": "Hardware\n\nWill will be training SLMs (Small Language Models) later in the semester (modules 7 and 8)\nThis training will require a decent GPU and VRAM\n\nColab Pro (CUDA)\nYour own NVIDIA-based laptop (CUDA)\nPotential of using MLX for any Mac users",
     "crumbs": [
       "**Welcome**",
       "Slides"
@@ -5553,7 +5553,7 @@
     "href": "modules/00/slides.html#need-help-1",
     "title": "Welcome to CS-394/594!",
     "section": "Need Help?",
-    "text": "Need Help?\n\nhttps://simonguest.github.io/CS-394\n\nSlides (current and prior lectures), Demo code, Resources, Rubrics, Assignments\nI will repost assignments and rubrics on the Meta-Moodle. (Grades will also be in Moodle.)\n\nOffice Hours\n\nThursdays 1pm - 3pm (On campus or virtually via Teams)\n\nTeams (CS394/594 combined channel)\n\nPrimary mechanism for updates, ask questions, request office hours, etc.",
+    "text": "Need Help?\n\nhttps://simonguest.github.io/CS-394\n\nSlides (current and prior lectures), Demo code, Resources, Rubrics, Assignments\nI will repost assignments and rubrics on the Meta-Moodle. (Grades will also be in Moodle.)\n\nOffice Hours\n\nWednesdays 1pm - 5pm (by appointment)\n\nTeams (CS394/594 combined channel)\n\nPrimary mechanism for updates, ask questions, request office hours, etc.",
     "crumbs": [
       "**Welcome**",
       "Slides"
@@ -5571,11 +5571,11 @@
     ]
   },
   {
-    "objectID": "modules/00/slides.html#new-course-at-digipen",
-    "href": "modules/00/slides.html#new-course-at-digipen",
+    "objectID": "modules/00/slides.html#new-ish-course-at-digipen",
+    "href": "modules/00/slides.html#new-ish-course-at-digipen",
     "title": "Welcome to CS-394/594!",
-    "section": "New Course at DigiPen!",
-    "text": "New Course at DigiPen!\n\nThere may be some minor curriculum tweaks mid-flight\n\nEspecially for topics that need less/more time",
+    "section": "New-ish Course at DigiPen!",
+    "text": "New-ish Course at DigiPen!\n\nThere may be some minor curriculum tweaks mid-flight\n\nEspecially for topics that need less/more time",
     "crumbs": [
       "**Welcome**",
       "Slides"
