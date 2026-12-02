@@ -56,6 +56,21 @@ $codeColor: $dark-gray;
   }
 }
 
+// Mermaid diagrams: fill the slide width without overflowing vertically
+.reveal .cell-output-display svg,
+.reveal pre.mermaid-js svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto;
+  max-height: 520px;
+}
+
+// Stop slide paragraph styles leaking into Mermaid's HTML labels (they shift text and get clipped)
+.reveal svg foreignObject p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 // Slide numbers
 .reveal .slide-number {
   color: $digipen-red;

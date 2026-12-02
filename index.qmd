@@ -3,3 +3,9 @@
 ## About
 
 This site contains a collection of slides, code, and other resources for lectures held within the 26/27 CS-394/594 course.
+
+## Description
+
+How Generative AI Works focuses on the practical implementation of generative AI within custom software applications and games. The course covers neural network architectures, including the impact of the Transformer model, customization of large language models across multiple vendors using APIs, and experimentation with multimodal models for image and audio recognition and generation. 
+
+Hands-on experience includes working with both hosted and locally run models, integrating AI with game engines such as Unity and Unreal, and developing AI agents that extend beyond simple chat-based interactions. Ethical considerations and model evaluation are integrated throughout, emphasizing awareness of broader societal implications. Through lectures, programming assignments, and a final project, the course provides the expertise needed to apply generative AI in creating innovative and interactive experiences. 

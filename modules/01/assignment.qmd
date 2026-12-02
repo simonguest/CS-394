@@ -4,34 +4,36 @@ format: html
 execute:
   enabled: false
 ---
-**Objective:** Create a Colab notebook that uses GPT-2 to generate creative text continuations with different styles.
+**Objective:** Create a notebook (either using Codetto or Colab) that uses GPT-2 to generate creative text continuations with different styles.
 
 **Requirements:**
 
-- Load a pre-trained GPT-2 model (using HuggingFace transformers - same approach as used in GPT-2.ipynb)
-- Create 3 different story starters in different genres/styles. For example:
+- Create a new notebook from scratch
+- Load a pre-trained GPT-2 model (using either ONNX or HuggingFace transformers - same approach as demo'd in class)
+- Prompt the user for different story starters in different genres/styles. For example:
   - Fantasy/Adventure: "In a land of dragons and magic..."
   - Sci-fi: "The year is 2157. Humanity has just..."
   - Mystery: "The detective examined the crime scene and noticed..."
-  - (or choose your own three)
+  - (Choose your own three)
 - Then adjust for:
   - Greedy decoding vs. sampling
   - Different temperature values
   - How the opening sentence shapes the continuation (e.g., short vs. long)
-- Document your observations (using Markdown in the notebook)
+- Document your observations (using a Markdown cell in the notebook)
   - What differences do you notice between the strategies?
   - What worked well (or surprised you!)
   - What didn't work that well
+- Export the notebook and upload to your GitHub repo
 
-**Deliverable: A Colab/Jupyter notebook with:**
+**Deliverable: An .ipynb notebook with:**
 
 - Code cells with your implementation
 - Outputs of generated text from GPT-2
 - Markdown cells explaining what each sampling strategy does and any observations
 
-**Hint:**
+**Stretch goal:**
 
-For better results, use a larger GPT-2 model on Colab T4.
+For better results, use a larger GPT-2 model. (Will require a Colab T4.)
 
 ```{python}
 tokenizer = GPT2Tokenizer.from_pretrained("gpt2-medium")

@@ -5,6 +5,9 @@ project:
     - "*.qmd"
     - "*.ipynb"
     - "!LICENSE.md"
+  preview:
+    port: 8000
+    browser: false
 format:
   html:
     theme: 
@@ -49,15 +52,26 @@ website:
             target: blank
           - text: "Resources"
             href: modules/01/resources.qmd
-          - section: "Notebooks"
+          - section: "Notebooks (Codetto)"
             contents:
-              - text: "hello-world.ipynb"
-                href: modules/01/notebooks/hello-world.ipynb
-              - text: "word2vec.ipynb"
+              - text: "Hello, World!"
+                href: https://codetto.app/explore?open=4B198B53-B896-4CFD-8015-041A64C15339
+              - text: "Word2Vec"
+                href: https://codetto.app/explore?open=B12AD3DE-CF26-4E76-A0FD-B66102C1783F
+                target: blank
+              - text: "Translation Transformer"
+                href: https://codetto.app/explore?open=4B57CF3A-0068-4329-BA74-904E54B5C742
+                target: blank
+              - text: "Pre-trained GPT-2"
+                href: https://codetto.app/explore?open=22E943A4-7D61-48C4-9B51-737AD8952882
+                target: blank
+          - section: "Notebooks (Colab)"
+            contents:
+              - text: "Word2Vec"
                 href: modules/01/notebooks/word2vec.ipynb
-              - text: "translation-transformer.ipynb"
+              - text: "Translation Transformer"
                 href: modules/01/notebooks/translation-transformer.ipynb
-              - text: "GPT-2.ipynb"
+              - text: "Pre-trained GPT-2"
                 href: modules/01/notebooks/GPT-2.ipynb
           - text: "Assignment"
             href: modules/01/assignment.qmd

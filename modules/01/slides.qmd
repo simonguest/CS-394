@@ -10,23 +10,43 @@ format:
     width: 1050
     height: 700
     margin: 0.15
+    mermaid-format: svg
     mermaid:
       theme: neutral
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #ba1127 0%,  #850022 20%, #000000 100%)"
+  data-background-image: "../../theme/logos/DigiPen_Dragon_Shield_RGB_Black.png"
+  data-background-opacity: "0.3"
 logo: ../../theme/logos/DigiPen_RGB_Red.png
 bibliography: references.bib
 ---
 
-## Module Objectives
+## Module objectives
 
 - Explore the history of vector embeddings and tokenization
 - Understand the transformer architecture at a high level
 - Use our first transformer to translate language
 - Cover a brief history of early generative transformers
-- Setup and use Colab, and become familiar with the basics of notebooks and Python (if you haven’t used them already)
+- Become familiar with the basics of Python notebooks (if you haven’t used them already)
 
-# Let's Rewind To 2013...
+# Let's rewind to 2013...
 
-## Rewind To 2013
+## Rewind to 2013
+
+::::{.columns}
+:::{.column width="50%"}
+- Pope Francis was elected
+  - Jorge Mario Bergoglio of Argentina
+- Prince George was born
+  - The first child of Prince William and Catherine
+- Nelson Mandela died at age 95
+:::
+:::{.column width="50%"}
+![](images/Pope_Francis.jpg)
+:::
+::::
+
+## Rewind to 2013
 
 - NLP (Natural Language Processing) was the thing!
   - Sentiment analysis, named entity recognition, parsing, etc.
@@ -35,7 +55,7 @@ bibliography: references.bib
   - Hand crafted features
   - Neural language models
 
-## 2013: Word2Vec Released
+## 2013: Word2Vec released
 
 - Word2Vec introduced by Mikolov and colleagues at Google Research in two papers
   - Skip-gram and Continuous Bag-of-Words (CBOW) [@mikolov2013efficient]
@@ -44,26 +64,68 @@ bibliography: references.bib
   - Used Neural Networks (NNs) to predict words vs. large matrices
 - Foundation for modern NLP tasks
 
-## How does Word2Vec Work?
+## How does Word2Vec work?
 
 - Word Embeddings are **meaningful numerical representations** of words
   - Representations where words are encoded into multi-dimensional space
   - Large number of dimensions (200-500 is typical)
   - Similar words have similar numbers
 
-## How does Word2Vec Work?
+## How does Word2Vec work?
 
-{{< embed notebooks/word2vec.ipynb#word-1 echo=true >}}
+::: {.cell}
+```{.python .cell-code}
+word = "cat"
+vector = model[word]
+vector[:10]
+```
 
-## How does Word2Vec Work?
+::: {.cell-output .cell-output-display}
+```
+array([ 0.0123291 ,  0.20410156, -0.28515625,  0.21679688,  0.11816406,
+        0.08300781,  0.04980469, -0.00952148,  0.22070312, -0.12597656],
+      dtype=float32)
+```
+:::
+:::
 
-{{< embed notebooks/word2vec.ipynb#word-2 echo=true >}}
+## How does Word2Vec work?
 
-## How does Word2Vec Work?
+::: {.cell}
+```{.python .cell-code}
+word = "dog"
+vector = model[word]
+vector[:10]
+```
 
-{{< embed notebooks/word2vec.ipynb#word-3 echo=true >}}
+::: {.cell-output .cell-output-display}
+```
+array([ 0.05126953, -0.02233887, -0.17285156,  0.16113281, -0.08447266,
+        0.05737305,  0.05859375, -0.08251953, -0.01538086, -0.06347656],
+      dtype=float32)
+```
+:::
+:::
 
-## Why Do This?
+## How does Word2Vec work?
+
+::: {.cell}
+```{.python .cell-code}
+word = "pizza"
+vector = model[word]
+vector[:10]
+```
+
+::: {.cell-output .cell-output-display}
+```
+array([-1.2597656e-01,  2.5390625e-02,  1.6699219e-01,  5.5078125e-01,
+       -7.6660156e-02,  1.2890625e-01,  1.0253906e-01, -3.9482117e-04,
+        1.2158203e-01,  4.3212891e-02], dtype=float32)
+```
+:::
+:::
+
+## Why do this?
 
 - Mapping words to multi-dimensional vectors enables
   - Test for similarity
@@ -71,25 +133,132 @@ bibliography: references.bib
   - Perform vector arithmetic
   - Explore sets of words through visualizations
 
-## How does Word2Vec Work?
+## How does Word2Vec work?
 
-{{< embed notebooks/word2vec.ipynb#similar-words echo=true >}}
+::: {.cell}
+```{.python .cell-code}
+find_similar_words("cat")
+find_similar_words("dog")
+find_similar_words("pizza")
+```
 
-## How does Word2Vec Work?
+::: {.cell-output .cell-output-stdout}
+```
 
-{{< embed notebooks/word2vec.ipynb#compute-similarity echo=true >}}
+Words most similar to 'cat':
+----------------------------------------
+cats                 | similarity: 0.8099
+dog                  | similarity: 0.7609
+kitten               | similarity: 0.7465
+feline               | similarity: 0.7326
+beagle               | similarity: 0.7151
+puppy                | similarity: 0.7075
+pup                  | similarity: 0.6934
+pet                  | similarity: 0.6892
+felines              | similarity: 0.6756
+chihuahua            | similarity: 0.6710
 
-## How does Word2Vec Work?
+Words most similar to 'dog':
+----------------------------------------
+dogs                 | similarity: 0.8680
+puppy                | similarity: 0.8106
+pit_bull             | similarity: 0.7804
+pooch                | similarity: 0.7627
+cat                  | similarity: 0.7609
+golden_retriever     | similarity: 0.7501
+German_shepherd      | similarity: 0.7465
+Rottweiler           | similarity: 0.7438
+beagle               | similarity: 0.7419
+pup                  | similarity: 0.7407
 
-{{< embed notebooks/word2vec.ipynb#vector-arithmetic echo=true >}}
+Words most similar to 'pizza':
+----------------------------------------
+pizzas               | similarity: 0.7863
+Domino_pizza         | similarity: 0.7343
+Pizza                | similarity: 0.6988
+pepperoni_pizza      | similarity: 0.6903
+sandwich             | similarity: 0.6840
+burger               | similarity: 0.6570
+sandwiches           | similarity: 0.6495
+takeout_pizza        | similarity: 0.6492
+gourmet_pizza        | similarity: 0.6401
+meatball_sandwich    | similarity: 0.6377
+```
+:::
+:::
 
-## How does Word2Vec Work?
+## How does Word2Vec work?
 
-{{< embed notebooks/word2vec.ipynb#2d-visualization >}}
+::: {.cell}
+```{.python .cell-code}
+compute_similarity('cat', 'dog')
+compute_similarity('cat', 'kitten')
+compute_similarity('cat', 'car')
+compute_similarity('doctor', 'hospital')
+compute_similarity('king', 'queen')
+```
 
-# Let's Get Into Some Code!
+::: {.cell-output .cell-output-stdout}
+```
+Similarity between 'cat' and 'dog': 0.7609
+Similarity between 'cat' and 'kitten': 0.7465
+Similarity between 'cat' and 'car': 0.2153
+Similarity between 'doctor' and 'hospital': 0.5143
+Similarity between 'king' and 'queen': 0.6511
+```
+:::
+:::
 
-# Python Primer
+## How does Word2Vec work?
+
+::: {.cell}
+```{.python .cell-code}
+vector_arithmetic(['king', 'woman'], ['man'])
+vector_arithmetic(['Paris', 'Italy'], ['France'])
+vector_arithmetic(['walking', 'swim'], ['walk'])
+```
+
+::: {.cell-output .cell-output-stdout}
+```
+
+king + woman - man:
+--------------------------------------------------
+queen                | similarity: 0.7118
+monarch              | similarity: 0.6190
+princess             | similarity: 0.5902
+crown_prince         | similarity: 0.5499
+prince               | similarity: 0.5377
+
+Paris + Italy - France:
+--------------------------------------------------
+Milan                | similarity: 0.7222
+Rome                 | similarity: 0.7028
+Palermo_Sicily       | similarity: 0.5968
+Italian              | similarity: 0.5911
+Tuscany              | similarity: 0.5633
+
+walking + swim - walk:
+--------------------------------------------------
+swimming             | similarity: 0.8246
+swam                 | similarity: 0.6807
+swims                | similarity: 0.6538
+swimmers             | similarity: 0.6495
+paddling             | similarity: 0.6424
+```
+:::
+:::
+
+## How does Word2Vec work?
+
+::: {.cell}
+::: {.cell-output .cell-output-display}
+![](images/word2vec-2d-visualization.png)
+:::
+:::
+
+# Let's get into code!
+
+# Python primer
 
 ## What is Python?
 
@@ -98,44 +267,23 @@ bibliography: references.bib
   - Interactive and flexible, great for experimentation
 - Created by Guido van Rossum in 1991
   - Python 2 (2000-2020), Python 3 (2008-present)
-  - We'll use Python 3.13
 - **Cross-platform**: Runs on Windows, macOS, Linux
 - **Dynamically typed**: No need to declare variable types
 - **The language of AI/ML**: Vast ecosystem of libraries (NumPy, TensorFlow, PyTorch, Transformers)
 
-## Variables and Data Types
-
-- Variables store data (no type declaration needed)
-  - `x = 42` (integer)
-  - `name = "Alice"` (string)
-  - `pi = 3.14` (float)
-- Lists hold multiple values
-  - `numbers = [1, 2, 3, 4, 5]`
-  - `words = ["cat", "dog", "bird"]`
-- Access with square brackets: `numbers[0]` returns `1`
-
-## Functions
-
-- Functions perform actions
-  - Built-in: `print("Hello")`, `len([1, 2, 3])`
-  - Define your own: `def greet(name): return f"Hello {name}"`
-  - Indentation vs. braces
-  - Support for classes (although used rarely in AI/ML)
-
-## Libraries and Packages
+## Libraries and packages
 
 - Libraries extend Python's capabilities
   - `import math` - mathematical functions
   - `from transformers import AutoModel` - import specific components
-- Use dot notation to access: `math.sqrt(16)`
-- **Package management**
+- Package management
   - `pip` - standard package installer (similar to NuGet for C#)
   - `uv` - modern, faster alternative to pip
   - PyPI (Python Package Index) - central repository with 500K+ packages
 
-# Introducing Notebooks
+# Introducing Python notebooks
 
-## What is a Notebook?
+## What is a Python notebook?
 
 - An **interactive document** that combines:
   - Live code that can be executed
@@ -146,7 +294,7 @@ bibliography: references.bib
 - Originally designed for data science and research
 - Also used for learning, experimenting, and sharing results
 
-## A Brief History of Notebooks
+## A brief history of notebooks
 
 - **2011**: IPython Notebook project begins
   - Interactive Python shell → web-based notebook
@@ -155,10 +303,10 @@ bibliography: references.bib
   - Python is most popular by far
 - **2017**: Google launches **Colab**
   - Free cloud-based Jupyter notebooks
-  - Free access to GPUs and TPUs
+  - "Free" access to GPUs and TPUs
 - **Today**: Industry standard for ML/AI development
 
-## Anatomy of a Python Notebook
+## Anatomy of a Python notebook
 
 - **Format**: Extension is .ipynb
   - JSON format, using Jupyter Document Schema
@@ -170,39 +318,28 @@ bibliography: references.bib
 - **Outputs**: Results appear directly below code cells
   - Text, tables, plots, interactive widgets
 
-## How to Run Notebooks
+## How to run notebooks
 
 - **Jupyter Notebook Server** (Classic approach)
-   - Web interface on localhost
+  - Web interface on localhost
+- **Google Colab**
+  - Browser-based, cloud execution; GPU-access with paid plans
+- **Codetto**
+  - Browser-based; Python engine runs in WebAssembly
 - **VS Code** (Local development)
-   - Jupyter extension for VS Code
-   - Run on your own machine
-- **Google Colab** (Recommended)
-   - Browser-based, no installation needed
-   - Free(-ish) GPU access
-   - Can also access local GPU
-
-## Why Recommend Google Colab?
-
-- Access to GPUs and TPUs for AI-based tasks
-  - e.g., A100 and H100 with 40Gb/80Gb VRAM
-- Model downloaded between cloud vendors
-  - vs. downloading large models via the DigiPen network
-- Many libraries pre-installed
-- Easy to share notebooks with others
-- Generous (free) GPU limits for students!
+  - Jupyter extension for VS Code; Run on your own machine
 
 # Demo
 
-Hello World and Word2Vec notebooks in **Colab** and **VS Code**
+Hello World and Word2Vec notebooks in **Codetto**, **Colab**, and **VS Code**
 
-# Hands-On
+# Hands-on
 
-Setup Colab, get the two notebooks up and running (hello-world, word2vec)
+Get the notebooks up and running (hello-world, word2vec) - across all platforms
 
-# Challenges with Word Embeddings
+# Challenges with word embeddings
 
-## Challenges with Word Embeddings
+## Challenges with word embeddings
 
 - Large vocabularies
   - 100K+ words
@@ -213,21 +350,21 @@ Setup Colab, get the two notebooks up and running (hello-world, word2vec)
   - Embedding for the word "bank" is the same, regardless of context
   - **River bank** != **Savings bank**
 
-## Challenges with Word Embeddings
+## Challenges with word embeddings
 
 - Some researchers tried character-level models
   - Small vocabulary (26 letters + punctuation for English)
   - But very long sequences
   - And hard to extract meaning
 
-## 2016: Byte Pair Encoding (BPE)
+## 2016: Byte pair encoding (BPE)
 
 - Originally developed in 1994 as a simple compression algorithm [@gage1994new]
   - Frequent pairs of adjacent bytes represented as a single byte
 - In 2016, adapted to neural machine translation [@sennrich-etal-2016-neural]
   - Applied BPE to break words into subword units for better handling of rare words
 
-## 2016: Byte Pair Encoding (BPE)
+## 2016: Byte pair encoding (BPE)
 
 - Breaks words into frequent subword units (a.k.a. **tokens**)
   - "unbelievable" → **["un", "believ", "able"]**
@@ -238,7 +375,7 @@ Setup Colab, get the two notebooks up and running (hello-world, word2vec)
   - API costs are measured in tokens
   - Different models use different tokenizers
 
-## Search for Context
+## Search for context
 
 - BPE provided efficiency and representation between words
 - But still didn't solve context
@@ -255,14 +392,25 @@ Setup Colab, get the two notebooks up and running (hello-world, word2vec)
   - Attention mechanism allows the model to weigh the importance of words in a sequence
   - Achieved State Of The Art (SOTA) performance on language translation, while also being faster to train
 
-# Introducing the Transformer
+# Introducing the transformer
 
-## Introducing the Transformer
+## Introducing the transformer
 
 ```{mermaid}
-%%| fig-height: 100%
 %%| label: transformer-1
-%%| file: diagrams/transformer-1.mmd
+%%{init: {"themeVariables": {"fontSize": "20px"}}}%%
+flowchart LR
+    In["Bonjour, comment<br/>allez-vous ?"]:::text
+    Tok(["Tokenize"]):::step
+    T["Transformer"]:::new
+    Detok(["Decode"]):::step
+    Out["Hello, how<br/>are you?"]:::text
+
+    In --> Tok -->|token IDs| T -->|token IDs| Detok --> Out
+
+    classDef text fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#2d2d2d
+    classDef step fill:#f4f4f4,stroke:#777,color:#2d2d2d
+    classDef new  fill:#ba1127,stroke:#850022,color:#fff
 ```
 
 ## Example
@@ -281,31 +429,88 @@ Setup Colab, get the two notebooks up and running (hello-world, word2vec)
 
 {{< embed notebooks/translation-transformer.ipynb#decode echo=true >}}
 
-## Introducing the Transformer
+## Introducing the transformer
 
 ```{mermaid}
-%%| fig-height: 100%
-%%| label: transformer-1
-%%| file: diagrams/transformer-1.mmd
+%%| label: transformer-1-recap
+%%{init: {"themeVariables": {"fontSize": "20px"}}}%%
+flowchart LR
+    In["Bonjour, comment<br/>allez-vous ?"]:::text
+    Tok(["Tokenize"]):::step
+    T["Transformer"]:::new
+    Detok(["Decode"]):::step
+    Out["Hello, how<br/>are you?"]:::text
+
+    In --> Tok -->|token IDs| T -->|token IDs| Detok --> Out
+
+    classDef text fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#2d2d2d
+    classDef step fill:#f4f4f4,stroke:#777,color:#2d2d2d
+    classDef new  fill:#ba1127,stroke:#850022,color:#fff
 ```
 
-## Introducing the Transformer
+## Introducing the transformer
 
 ```{mermaid}
-%%| fig-height: 100%
 %%| label: transformer-2
-%%| file: diagrams/transformer-2.mmd
+%%{init: {"themeVariables": {"fontSize": "20px"}}}%%
+flowchart LR
+    In["Bonjour, comment<br/>allez-vous ?"]:::text
+    Tok(["Tokenize"]):::step
+    Detok(["Decode"]):::step
+    Out["Hello, how<br/>are you?"]:::text
+
+    subgraph T["Transformer"]
+        Enc["Encoder"]:::new
+        Dec["Decoder"]:::new
+        Enc -->|context| Dec
+    end
+
+    In --> Tok -->|token IDs| Enc
+    Dec -->|token IDs| Detok --> Out
+
+    classDef text fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#2d2d2d
+    classDef step fill:#f4f4f4,stroke:#777,color:#2d2d2d
+    classDef new  fill:#ba1127,stroke:#850022,color:#fff
+    style T fill:#fafafa,stroke:#ba1127
 ```
 
-## Introducing the Transformer
+## Introducing the transformer
 
 ```{mermaid}
-%%| fig-height: 100%
 %%| label: transformer-3
-%%| file: diagrams/transformer-3.mmd
+%%{init: {"themeVariables": {"fontSize": "18px"}}}%%
+flowchart LR
+    In["Bonjour, comment<br/>allez-vous ?"]:::text
+    Tok(["Tokenize"]):::step
+    Detok(["Decode"]):::step
+    Out["Hello, how<br/>are you?"]:::text
+
+    subgraph T["Transformer"]
+        direction LR
+        subgraph ENC["Encoder stack"]
+            direction TB
+            E1["Encoder layer 1"]:::new --> E2["Encoder layer 2"]:::new -.-> EN["Encoder layer N"]:::new
+        end
+        subgraph DEC["Decoder stack"]
+            direction TB
+            D1["Decoder layer 1"]:::new --> D2["Decoder layer 2"]:::new -.-> DN["Decoder layer N"]:::new
+        end
+        ENC -->|context| DEC
+    end
+
+    %% Edges target the subgraphs (not the nodes inside) so each stack keeps its TB direction
+    In --> Tok -->|token IDs| ENC
+    DEC -->|token IDs| Detok --> Out
+
+    classDef text fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#2d2d2d
+    classDef step fill:#f4f4f4,stroke:#777,color:#2d2d2d
+    classDef new  fill:#ba1127,stroke:#850022,color:#fff
+    style T fill:#fafafa,stroke:#ba1127
+    style ENC fill:#fff,stroke:#999
+    style DEC fill:#fff,stroke:#999
 ```
 
-## How Does the Encoder/Decoder Work?
+## How does the encoder/decoder work?
 
 `output_ids = model.generate(input_ids)`
 
@@ -316,21 +521,109 @@ Setup Colab, get the two notebooks up and running (hello-world, word2vec)
   - Uses cross-attention to attend to encoder output
 - Continues until it generates an end-of-sequence token or hits max length
 
-## Introducing the Transformer
+## How does attention work?
+
+- Remember the **river bank** != **savings bank** problem?
+- Attention lets every token look at every other token and decide which ones matter for its meaning
+- Each token's embedding is turned into three vectors:
+  - **Query (Q):** what am I looking for?
+  - **Key (K):** what do I contain? (a label others can match against)
+  - **Value (V):** what information do I pass on if I'm chosen?
+- Think of a search engine: your **query** is matched against each page's **keys**, and you read the **values** of the best matches
+
+## Attention in action
 
 ```{mermaid}
-%%| fig-height: 100%
+%%| label: qkv-attention
+%%{init: {"themeVariables": {"fontSize": "18px"}, "flowchart": {"rankSpacing": 80, "nodeSpacing": 12, "subGraphTitleMargin": {"top": 6, "bottom": 6}}}}%%
+flowchart LR
+    Q["Query from 'bank':<br/>what context am I in?"]:::new
+
+    subgraph KV["Query · Key → weight"]
+        T1["I · 0.03"]:::tok
+        T2["sat · 0.08"]:::tok
+        T3["on · 0.04"]:::tok
+        T4["the · 0.03"]:::tok
+        T5["river · 0.62"]:::hit
+        T6["bank · 0.20"]:::tok
+    end
+
+    Out["New 'bank' vector:<br/>a mix of the Values<br/>→ means riverbank"]:::new
+
+    Q --- T1 & T2 & T3 & T4 & T5 & T6
+    T1 & T2 & T3 & T4 & T5 & T6 --> Out
+
+    classDef tok fill:#f4f4f4,stroke:#777,color:#2d2d2d
+    classDef hit fill:#fff,stroke:#ba1127,stroke-width:3px,color:#ba1127,font-weight:bold
+    classDef new fill:#ba1127,stroke:#850022,color:#fff
+    style KV fill:#fafafa,stroke:#999
+    linkStyle 0,1,2,3,4,5 stroke:#bbb,stroke-width:1px
+    linkStyle 6,7,8,9 stroke:#bbb,stroke-width:1px
+    linkStyle 10 stroke:#ba1127,stroke-width:5px
+    linkStyle 11 stroke:#777,stroke-width:2.5px
+```
+
+::: {.notes}
+Weights are illustrative, not taken from a real model. They sum to 1 because of the softmax.
+Every token does this at the same time, each with its own query. "river" is asking its own question too.
+:::
+
+## Many heads, many questions
+
+- **Multi-head attention** runs several attention operations in parallel
+  - Each head learns to look for a different relationship (e.g., grammar, nearby words, who "it" refers to)
+
+## Many heads, many questions
+
+- The same Q/K/V idea powers every attention block:
+  - **Self-attention:** Q, K, and V all come from the same sequence
+  - **Masked self-attention:** the decoder can only look at tokens it has already generated
+  - **Cross-attention:** Q comes from the decoder; K and V come from the encoder output
+- During generation, the K and V of earlier tokens are reused, not recomputed
+  - This is the **KV cache**, and we'll see it again when running models locally
+
+## Introducing the transformer
+
+```{mermaid}
 %%| label: transformer-4
-%%| file: diagrams/transformer-4.mmd
+%%{init: {"themeVariables": {"fontSize": "18px"}, "flowchart": {"rankSpacing": 30, "subGraphTitleMargin": {"top": 8, "bottom": 8}}}}%%
+flowchart BT
+    %% Parent is BT so the subgraphs (which inherit the parent direction once linked outside) still stack bottom-to-top
+    %% Inputs are declared first, encoder side first, so dagre places the encoder on the left as in the paper's figure
+    InTok["Input token IDs<br/>+ position"]:::text
+    OutTok["Tokens generated so far<br/>+ position"]:::text
+
+    subgraph DEC["Decoder layer × N"]
+        D1["Masked Self-Attention<br/>+ Add & Norm"]:::new
+        D2["Cross-Attention<br/>+ Add & Norm"]:::new
+        D3["Feed-Forward<br/>+ Add & Norm"]:::new
+        D1 --> D2 --> D3
+    end
+    subgraph ENC["Encoder layer × N"]
+        E1["Self-Attention<br/>+ Add & Norm"]:::new
+        E2["Feed-Forward<br/>+ Add & Norm"]:::new
+        E1 --> E2
+    end
+
+    InTok --> E1
+    OutTok --> D1
+    E2 -->|context| D2
+    D3 --> Next(["Next token<br/>appended, then repeat"]):::step
+
+    classDef text fill:#fff,stroke:#999,stroke-dasharray:4 3,color:#2d2d2d
+    classDef step fill:#f4f4f4,stroke:#777,color:#2d2d2d
+    classDef new  fill:#ba1127,stroke:#850022,color:#fff
+    style ENC fill:#fafafa,stroke:#ba1127
+    style DEC fill:#fafafa,stroke:#ba1127
 ```
 
 # Demo
 
-Translation Transformer in Colab
+Translation Transformer Notebook
 
-# Hands-On
+# Hands-on
 
-Experiment with your own phrases in the translation-transformer.ipynb notebook
+Experiment with your own phrases in the Translation Transformer notebook
 
 # 2018: Origin of "GPT"
 
@@ -391,11 +684,11 @@ Experiment with your own phrases in the translation-transformer.ipynb notebook
 
 # Demo
 
-GPT-2 notebook in Colab
+Pre-trained GPT-2 Notebook
 
-# Hands-On
+# Hands-on
 
-Experiment with your own phrases in the GPT-2.ipynb notebook
+Experiment with your own phrases and observe how the output changes for each run
 
 # Limitations of GPT-2
 
@@ -406,11 +699,11 @@ Experiment with your own phrases in the GPT-2.ipynb notebook
 - Repetition issues
 - Onwards to GPT-3 and beyond...
 
-# Looking Ahead
+# Looking ahead
 
-## Looking Ahead
+## Looking ahead
 
-- [This week's assignment!](https://simonguest.github.io/CS-394/src/01/assignment.html){.external target="_blank"}
+- [This week's assignment!](https://simonguest.github.io/CS-394/modules/01/assignment.html){.external target="_blank"}
 - New to Python?
   - [Learn Python with Jupyter](https://www.learnpythonwithjupyter.com/){.external target="_blank"}
 - Instruction-tuned models
@@ -420,3 +713,38 @@ Experiment with your own phrases in the GPT-2.ipynb notebook
 # References
 
 ## References
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Inter', sans-serif;
+}
+
+.reveal {
+  font-size: 36px;
+}
+                                                                        
+.slide-background.blurred .slide-background-content {
+  filter: blur(8px);
+}
+.slide-background.darken .slide-background-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#title-slide h1, #title-slide h2, #title-slide p, #title-slide .author,
+#title-slide .quarto-title-author-name, #title-slide .quarto-title-authors {
+  color: white !important;
+}
+.justify {
+  text-align: center;
+}
+.white, .white h1, .white h2, .white h3, .white p, .white li {
+  color: white !important;
+}
+.red, .red h1, .red h2, .red h3, .red p, .red li {
+  color:  #8B0000 !important;
+}
+</style>
