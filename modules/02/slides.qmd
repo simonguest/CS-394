@@ -10,8 +10,13 @@ format:
     width: 1050
     height: 700
     margin: 0.15
+    mermaid-format: svg
     mermaid:
       theme: neutral
+title-slide-attributes:
+  data-background-gradient: "linear-gradient(135deg, #ba1127 0%,  #850022 20%, #000000 100%)"
+  data-background-image: "../../theme/logos/DigiPen_Dragon_Shield_RGB_Black.png"
+  data-background-opacity: "0.3"
 logo: ../../theme/logos/DigiPen_RGB_Red.png
 bibliography: references.bib
 execute:
@@ -24,7 +29,7 @@ execute:
 - Understood the transformer architecture at a high level
 - Used our first transformer to translate language
 - Covered a brief history of early generative transformers
-- Setup and used Colab, and became familiar with the basics of notebooks and Python
+- Became familiar with the basics of notebooks and Python
 
 ## Lesson Objectives
 
@@ -32,7 +37,7 @@ execute:
 - Understand instruction-tuned models, how they work, and how to configure
 - Setup and use OpenRouter for accessing hosted models
 - Understand the OpenAI API specification, the request/response payload, parameters, streaming, and structured outputs
-- Create and share a chatbot using a Gradio-based UI
+- Create and share our first chat interface using a Gradio-based UI
 
 # From GPT-2 to GPT-3.5
 
@@ -165,11 +170,11 @@ What should I do on my upcoming trip to Paris?<|im_end|>
 
 # Demo
 
-Base vs. Instruction-Tuned Model notebook in Colab
+Completion vs. Instruction-Tuned Model notebook in Codetto
 
 # Hands-On
 
-Experiment with your own phrases in the instruction-tuned.ipynb notebook. 
+Experiment with your own phrases in the "Completion vs. Instruction-Tuned Models" notebook. 
 
 Where is the base model similar? Where does instruction-tuned make a difference?
 
@@ -251,7 +256,7 @@ Exploring [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-
 
 # Hands-On
 
-In instruction-tuned.ipynb, explore swapping out Qwen-2.5 (base and instruct) for different models from HF
+TBD: In instruction-tuned.ipynb, explore swapping out Qwen-2.5 (base and instruct) for different models from HF
 
 # Accessing Closed Models
 
@@ -379,11 +384,11 @@ OpenAI Chat Completion API notebook
 
 # Demo
 
-OpenRouter overview and notebook
+"Chat Completions with OpenRouter" notebook
 
 # Hands-On
 
-Register for an OpenRouter account, create an API key, import into the OpenRouter Notebook (chat-completion-openrouter.ipynb) and experiment with different models
+Register for an OpenRouter account, create an API key, import into the "Chat Completions with OpenRouter" Notebook and experiment with different models
 
 # Token Streaming and Structured Outputs
 
@@ -479,13 +484,13 @@ Data sent as chunks, prefixed with `data:` and separated by double newlines
 
 # Demo
 
-Token Streaming and Structured Outputs
+"Token Streaming" and "Structured Outputs" notebooks on Codetto
 
 # Hands-On
 
-Investigate token-streaming.ipynb and structured-outputs.ipynb.
+Investigate "Token Streaming" and "Structured Outputs" notebooks.
 
-Try creating changing the prompt and returning a different schema. Bonus points for a nested schema!
+Change the prompt and return a completely different schema. Bonus points for a nested schema!
 
 # Creating a Chat UI
 
@@ -521,37 +526,48 @@ Try creating changing the prompt and returning a different schema. Bonus points 
 
 {{< embed notebooks/gradio.ipynb#example-1 echo=true outputs=false >}}
 
-## Example 1: Basic Interface
-
-{{< embed notebooks/gradio.ipynb#example-1 echo=false >}}
-
 ## Example 2: Basic Chat Interface
 
 {{< embed notebooks/gradio.ipynb#example-2 echo=true outputs=false >}}
-
-## Example 2: Basic Chat Interface
-
-{{< embed notebooks/gradio.ipynb#example-2 echo=false >}}
 
 ## Example 3: Streaming Chat Interface
 
 {{< embed notebooks/gradio.ipynb#example-3 echo=true outputs=false >}}
 
-## Example 3: Streaming Chat Interface
+## Setting up Gradio
 
-{{< embed notebooks/gradio.ipynb#example-3 echo=false >}}
+- Gradio doesn't work well in notebooks, so need to run it locally
+- To do this, we need to install and setup Python (we'll use `uv`)
+- And provide an API key from OpenRouter (using a `.env` file)
+
+## Installing UV
+
+- An extremely fast Python package and project manager, written in Rust.
+- Mac/Linux:
+  - `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- Windows: 
+  - `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+
+## .env Files
+
+- Standard way of providing environment variables in code
+- .env file
+  - Format: `MY_SECRET=12345abc`
+- Use `dotenv` Python library to read the `.env` file
+- Never, ever, check in .env files to source control
+  - Always exclude with `.gitignore`
 
 # Demo
 
-Gradio Demo Notebook
-
-Note: We'll be using Gradio 5.x latest (vs. 6.x) throughout the semester.
+Gradio 6.33 Demos
 
 # Hands-On
 
-Explore the three examples in gradio.ipynb.
+Install UV, download the source in modules/02/code/gradio-demos, and create your .env file
 
-Try enabling share=True and sharing with others.
+Run the three demos
+
+Try enabling `share=True` and sharing with others.
 
 # Looking Ahead
 
@@ -565,3 +581,38 @@ Try enabling share=True and sharing with others.
 # References
 
 ## References
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Inter', sans-serif;
+}
+
+.reveal {
+  font-size: 36px;
+}
+                                                                        
+.slide-background.blurred .slide-background-content {
+  filter: blur(8px);
+}
+.slide-background.darken .slide-background-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#title-slide h1, #title-slide h2, #title-slide p, #title-slide .author,
+#title-slide .quarto-title-author-name, #title-slide .quarto-title-authors {
+  color: white !important;
+}
+.justify {
+  text-align: center;
+}
+.white, .white h1, .white h2, .white h3, .white p, .white li {
+  color: white !important;
+}
+.red, .red h1, .red h2, .red h3, .red p, .red li {
+  color:  #8B0000 !important;
+}
+</style>

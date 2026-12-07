@@ -82,20 +82,18 @@ website:
             target: blank
           - text: "Resources"
             href: modules/02/resources.qmd
-          - section: "Notebooks"
+          - section: "Notebooks (Codetto)"
             contents:
-              - text: "instruction-tuned.ipynb"
-                href: modules/02/notebooks/instruction-tuned.ipynb
-              - text: "chat-completion-openai.ipynb"
-                href: modules/02/notebooks/chat-completion-openai.ipynb
-              - text: "chat-completion-openrouter.ipynb"
-                href: modules/02/notebooks/chat-completion-openrouter.ipynb
-              - text: "token-streaming.ipynb"
-                href: modules/02/notebooks/token-streaming.ipynb
-              - text: "structured-outputs.ipynb"
-                href: modules/02/notebooks/structured-outputs.ipynb
-              - text: "gradio.ipynb"
-                href: modules/02/notebooks/gradio.ipynb
+              - text: "Completion vs. Instruction Tuned"
+                href: https://codetto.app/explore?open=BD151521-CBA9-4BB5-B37B-A7271FAEC172
+              - text: "Chat Completions (OpenAI)"
+                href: https://codetto.app/explore?open=8E6658F0-ABA8-436E-8CC7-72C8DD43685C
+              - text: "Chat Completions (OpenRouter)"
+                href: https://codetto.app/explore?open=8E6658F0-ABA8-436E-8CC7-72C8DD43685C
+              - text: "Token Streaming"
+                href: https://codetto.app/explore?open=8E6658F0-ABA8-436E-8CC7-72C8DD43685C
+              - text: "Structured Outputs"
+                href: https://codetto.app/explore?open=AF3F7DEA-9793-4D13-9D82-F23713CC948A
           - text: "Assignment"
             href: modules/02/assignment.qmd
       - section: "**Module 3:** Agents and Tools"

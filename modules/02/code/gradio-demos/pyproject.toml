@@ -1,0 +1,10 @@
+[project]
+name = "gradio-demos"
+version = "0.1.0"
+description = "CS-394 Module 2: Gradio demo apps"
+requires-python = ">=3.13"
+dependencies = [
+    "gradio>=6.33.0",
+    "openai>=2.14.0",
+    "python-dotenv>=1.2.1",
+]

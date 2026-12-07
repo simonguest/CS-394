@@ -1,26 +1,28 @@
 ---
-title: "Module 2 Assignment: Gradio Travel Planner"
+title: "Module 2 Assignment: Gradio-based Chatbot"
 format: html
 execute:
   enabled: false
 ---
-**Objective:** Build a chat interface (in a separate Colab notebook) that helps a user complete tasks.
+**Objective:** Build a Gradio-based chat interface that helps a user complete tasks.
 
 **Requirements:**
 
 - Gradio chat interface with streaming responses
-- System prompt that defines the AI as a travel planning expert (or pick your own scenario, if you have a better idea!)
+- Pick your own scenario for your helpful chatbot
 - Implements a well-thought out system prompt (with feedback on the rationale behind it).
 - Demonstrates at least 2 different models via OpenRouter as a dropdown in Gradio. (Not necessarily at the same time.)
   - Try to pick models of different sizes to compare the differences. If you search for free models (https://openrouter.ai/models?q=free) you can also avoid incurring any costs.
-- Use structured outputs when returning results to the user (e.g., a downloadable itinerary that the user can download)
+- Use structured outputs when returning results to the user (e.g., a downloadable itinerary for a travel agent)
   - Example schema: Trip with fields like destination, duration_days, activities (list), budget_level, daily_schedule (list of day objects)
 
-**Deliverable: A Colab/Jupyter notebook with:**
+**Deliverable: A link to a single .py file in your GitHub repo:**
 
-- Code cells with your implementation
-- Uses OPENROUTER_API_KEY for the API token. (Please do not include your API key in your notebook!)
-- Markdown cells explaining what the notebook does and any observations
+- Uses OPENROUTER_API_KEY for the API token. (Please do not check in your .env file!)
+- Comments in your code explaining how it works
+- A separate .md (Markdown) file of your observations - what worked well / what do you wish it could do better?
+
+- You can use Claude/Codex to create this Gradio app, but you should fully understand how the API calls work.
 
 **Hint**
 
