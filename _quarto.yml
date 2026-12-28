@@ -6,7 +6,7 @@ project:
     - "*.ipynb"
     - "!LICENSE.md"
   preview:
-    port: 8000
+    port: 8394
     browser: false
 format:
   html:
