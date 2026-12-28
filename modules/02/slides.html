@@ -192,10 +192,7 @@
       margin-right: 0; 
     }
   </style>
-  <meta name="mermaid-theme" content="neutral">
-  <script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
-  <script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
-  <link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+  <script src="../../site_libs/quarto-diagram/mermaid-postprocess-shim.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
   
   <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
@@ -204,7 +201,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
+<section id="title-slide" data-background-gradient="linear-gradient(135deg, #ba1127 0%, #850022 20%, #000000 100%)" data-background-image="../../theme/logos/DigiPen_Dragon_Shield_RGB_Black.png" data-background-opacity="0.3" class="quarto-title-block center">
   <h1 class="title">Module 2: Exploring Hosted LLMs</h1>
 
 <div class="quarto-title-authors">
@@ -218,7 +215,7 @@
 <li class="fragment">Understood the transformer architecture at a high level</li>
 <li class="fragment">Used our first transformer to translate language</li>
 <li class="fragment">Covered a brief history of early generative transformers</li>
-<li class="fragment">Setup and used Colab, and became familiar with the basics of notebooks and Python</li>
+<li class="fragment">Became familiar with the basics of notebooks and Python</li>
 </ul>
 </section>
 <section id="lesson-objectives" class="slide level2">
@@ -228,7 +225,7 @@
 <li class="fragment">Understand instruction-tuned models, how they work, and how to configure</li>
 <li class="fragment">Setup and use OpenRouter for accessing hosted models</li>
 <li class="fragment">Understand the OpenAI API specification, the request/response payload, parameters, streaming, and structured outputs</li>
-<li class="fragment">Create and share a chatbot using a Gradio-based UI</li>
+<li class="fragment">Create and share our first chat interface using a Gradio-based UI</li>
 </ul>
 </section>
 <section>
@@ -238,39 +235,15 @@
 </section>
 <section id="from-gpt-2-to-gpt-3.5-1" class="slide level2">
 <h2>From GPT-2 to GPT-3.5</h2>
-<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class=""><p></p>
 <div>
-<pre class="mermaid mermaid-js">timeline
-    Feb 2019 : OpenAI releases GPT-2
-             : 1.5B parameters
-             : Initially withheld full model due to concerns about misuse
-             : Demonstrates impressive text generation capabilities with minimal fine-tuning
-
-    May 2020 : OpenAI releases GPT-3
-             : 175B parameters
-             : Demonstrates strong few-shot learning capabilities
-             : Marks a significant leap in model capabilities and scale
-
-    June 2020 : GPT-3 available through OpenAI API
-              : Still a completion model, not instruction-tuned
-
-    2021 : InstructGPT Development
-          : Built on GPT-3 with RLHF fine-tuning
-          : Trained to follow instructions and understand user intent
-          : Key innovation enabling ChatGPT
-    
-    Jan 2021 : Anthropic Founded
-             : Founded by Dario &amp; Daniela Amodei with ~7 senior OpenAI employees
-             : Dario led GPT-2/3 development and co-invented RLHF
-
-    Nov 2022 : ChatGPT Launch
-              : Built on GPT-3.5 using RLHF
-              : 1M+ users in 5 days
-              : Sparked widespread interest in generative AI
-</pre>
+<svg id="mermaid-figure-1" width="960" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; display: block; margin: auto auto auto auto" viewbox="100 0 1590 719.8781127929688" role="graphics-document document" aria-roledescription="timeline" height="480">
+<style>#mermaid-figure-1{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-figure-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-figure-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-figure-1 .error-icon{fill:#552222;}#mermaid-figure-1 .error-text{fill:#552222;stroke:#552222;}#mermaid-figure-1 .edge-thickness-normal{stroke-width:1px;}#mermaid-figure-1 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-figure-1 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-figure-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-figure-1 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-figure-1 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-figure-1 .marker{fill:#666;stroke:#666;}#mermaid-figure-1 .marker.cross{stroke:#666;}#mermaid-figure-1 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-figure-1 p{margin:0;}#mermaid-figure-1 .edge{stroke-width:3;}#mermaid-figure-1 .section--1 rect,#mermaid-figure-1 .section--1 path,#mermaid-figure-1 .section--1 circle,#mermaid-figure-1 .section--1 path{fill:#555;}#mermaid-figure-1 .section--1 text{fill:#F4F4F4;}#mermaid-figure-1 .node-icon--1{font-size:40px;color:#F4F4F4;}#mermaid-figure-1 .section-edge--1{stroke:#555;}#mermaid-figure-1 .edge-depth--1{stroke-width:17;}#mermaid-figure-1 .section--1 line{stroke:#aaaaaa;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#F4F4F4;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-0 rect,#mermaid-figure-1 .section-0 path,#mermaid-figure-1 .section-0 circle,#mermaid-figure-1 .section-0 path{fill:#F4F4F4;}#mermaid-figure-1 .section-0 text{fill:#333;}#mermaid-figure-1 .node-icon-0{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-0{stroke:#F4F4F4;}#mermaid-figure-1 .edge-depth-0{stroke-width:14;}#mermaid-figure-1 .section-0 line{stroke:#0b0b0b;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-1 rect,#mermaid-figure-1 .section-1 path,#mermaid-figure-1 .section-1 circle,#mermaid-figure-1 .section-1 path{fill:#555;}#mermaid-figure-1 .section-1 text{fill:#F4F4F4;}#mermaid-figure-1 .node-icon-1{font-size:40px;color:#F4F4F4;}#mermaid-figure-1 .section-edge-1{stroke:#555;}#mermaid-figure-1 .edge-depth-1{stroke-width:11;}#mermaid-figure-1 .section-1 line{stroke:#aaaaaa;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#F4F4F4;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-2 rect,#mermaid-figure-1 .section-2 path,#mermaid-figure-1 .section-2 circle,#mermaid-figure-1 .section-2 path{fill:#BBB;}#mermaid-figure-1 .section-2 text{fill:#333;}#mermaid-figure-1 .node-icon-2{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-2{stroke:#BBB;}#mermaid-figure-1 .edge-depth-2{stroke-width:8;}#mermaid-figure-1 .section-2 line{stroke:#444444;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-3 rect,#mermaid-figure-1 .section-3 path,#mermaid-figure-1 .section-3 circle,#mermaid-figure-1 .section-3 path{fill:#777;}#mermaid-figure-1 .section-3 text{fill:#333;}#mermaid-figure-1 .node-icon-3{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-3{stroke:#777;}#mermaid-figure-1 .edge-depth-3{stroke-width:5;}#mermaid-figure-1 .section-3 line{stroke:#888888;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-4 rect,#mermaid-figure-1 .section-4 path,#mermaid-figure-1 .section-4 circle,#mermaid-figure-1 .section-4 path{fill:#999;}#mermaid-figure-1 .section-4 text{fill:#333;}#mermaid-figure-1 .node-icon-4{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-4{stroke:#999;}#mermaid-figure-1 .edge-depth-4{stroke-width:2;}#mermaid-figure-1 .section-4 line{stroke:#666666;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-5 rect,#mermaid-figure-1 .section-5 path,#mermaid-figure-1 .section-5 circle,#mermaid-figure-1 .section-5 path{fill:#DDD;}#mermaid-figure-1 .section-5 text{fill:#333;}#mermaid-figure-1 .node-icon-5{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-5{stroke:#DDD;}#mermaid-figure-1 .edge-depth-5{stroke-width:-1;}#mermaid-figure-1 .section-5 line{stroke:#222222;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-6 rect,#mermaid-figure-1 .section-6 path,#mermaid-figure-1 .section-6 circle,#mermaid-figure-1 .section-6 path{fill:#FFF;}#mermaid-figure-1 .section-6 text{fill:#333;}#mermaid-figure-1 .node-icon-6{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-6{stroke:#FFF;}#mermaid-figure-1 .edge-depth-6{stroke-width:-4;}#mermaid-figure-1 .section-6 line{stroke:#000000;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-7 rect,#mermaid-figure-1 .section-7 path,#mermaid-figure-1 .section-7 circle,#mermaid-figure-1 .section-7 path{fill:#DDD;}#mermaid-figure-1 .section-7 text{fill:#333;}#mermaid-figure-1 .node-icon-7{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-7{stroke:#DDD;}#mermaid-figure-1 .edge-depth-7{stroke-width:-7;}#mermaid-figure-1 .section-7 line{stroke:#222222;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-8 rect,#mermaid-figure-1 .section-8 path,#mermaid-figure-1 .section-8 circle,#mermaid-figure-1 .section-8 path{fill:#BBB;}#mermaid-figure-1 .section-8 text{fill:#333;}#mermaid-figure-1 .node-icon-8{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-8{stroke:#BBB;}#mermaid-figure-1 .edge-depth-8{stroke-width:-10;}#mermaid-figure-1 .section-8 line{stroke:#444444;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-9 rect,#mermaid-figure-1 .section-9 path,#mermaid-figure-1 .section-9 circle,#mermaid-figure-1 .section-9 path{fill:#999;}#mermaid-figure-1 .section-9 text{fill:#333;}#mermaid-figure-1 .node-icon-9{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-9{stroke:#999;}#mermaid-figure-1 .edge-depth-9{stroke-width:-13;}#mermaid-figure-1 .section-9 line{stroke:#666666;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-10 rect,#mermaid-figure-1 .section-10 path,#mermaid-figure-1 .section-10 circle,#mermaid-figure-1 .section-10 path{fill:#777;}#mermaid-figure-1 .section-10 text{fill:#333;}#mermaid-figure-1 .node-icon-10{font-size:40px;color:#333;}#mermaid-figure-1 .section-edge-10{stroke:#777;}#mermaid-figure-1 .edge-depth-10{stroke-width:-16;}#mermaid-figure-1 .section-10 line{stroke:#888888;stroke-width:3;}#mermaid-figure-1 .lineWrapper line{stroke:#333;}#mermaid-figure-1 .disabled,#mermaid-figure-1 .disabled circle,#mermaid-figure-1 .disabled text{fill:lightgray;}#mermaid-figure-1 .disabled text{fill:#efefef;}#mermaid-figure-1 .section-root rect,#mermaid-figure-1 .section-root path,#mermaid-figure-1 .section-root circle{fill:hsl(0, 0%, 70.6862745098%);}#mermaid-figure-1 .section-root text{fill:#333;}#mermaid-figure-1 .icon-container{height:100%;display:flex;justify-content:center;align-items:center;}#mermaid-figure-1 .edge{fill:none;}#mermaid-figure-1 .eventWrapper{filter:brightness(120%);}#mermaid-figure-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+<g></g><g></g><defs><marker id="mermaid-figure-1-arrowhead" refx="5" refy="2" markerwidth="6" markerheight="4" orient="auto"><path d="M 0,0 V 4 L6,2 Z"></path></marker></defs><g class="taskWrapper" transform="translate(200, 50)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line--1" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Feb 2019</tspan></text></g></g></g><g class="lineWrapper"><line x1="295" y1="115.815625" x2="295" y2="669.8781127929688" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-1-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(200, 250)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line--1" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">OpenAI releases</tspan><tspan x="0" dy="1.1em">GPT-2</tspan></text></g></g></g><g class="eventWrapper" transform="translate(200, 323.4156234741211)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line--1" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">1.5B parameters</tspan></text></g></g></g><g class="eventWrapper" transform="translate(200, 383.4156234741211)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 93.61562042236328 v-88.61562042236328 q0,-5 5,-5 h180 q5,0 5,5 v93.61562042236328 H0 Z"></path><line class="node-line--1" x1="0" y1="98.61562042236328" x2="190" y2="98.61562042236328"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Initially withheld full</tspan><tspan x="0" dy="1.1em">model due to</tspan><tspan x="0" dy="1.1em">concerns about</tspan><tspan x="0" dy="1.1em">misuse</tspan></text></g></g></g><g class="eventWrapper" transform="translate(200, 492.0312438964844)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 111.21561889648437 v-106.21561889648437 q0,-5 5,-5 h180 q5,0 5,5 v111.21561889648437 H0 Z"></path><line class="node-line--1" x1="0" y1="116.21561889648437" x2="190" y2="116.21561889648437"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Demonstrates</tspan><tspan x="0" dy="1.1em">impressive text</tspan><tspan x="0" dy="1.1em">generation</tspan><tspan x="0" dy="1.1em">capabilities with</tspan><tspan x="0" dy="1.1em">minimal fine-tuning</tspan></text></g></g></g><g class="taskWrapper" transform="translate(400, 50)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line-0" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">May 2020</tspan></text></g></g></g><g class="lineWrapper"><line x1="495" y1="115.815625" x2="495" y2="669.8781127929688" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-1-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(400, 250)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line-0" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">OpenAI releases</tspan><tspan x="0" dy="1.1em">GPT-3</tspan></text></g></g></g><g class="eventWrapper" transform="translate(400, 323.4156234741211)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line-0" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">175B parameters</tspan></text></g></g></g><g class="eventWrapper" transform="translate(400, 383.4156234741211)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-0" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Demonstrates strong</tspan><tspan x="0" dy="1.1em">few-shot learning</tspan><tspan x="0" dy="1.1em">capabilities</tspan></text></g></g></g><g class="eventWrapper" transform="translate(400, 474.4312454223633)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 93.61562042236328 v-88.61562042236328 q0,-5 5,-5 h180 q5,0 5,5 v93.61562042236328 H0 Z"></path><line class="node-line-0" x1="0" y1="98.61562042236328" x2="190" y2="98.61562042236328"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Marks a significant</tspan><tspan x="0" dy="1.1em">leap in model</tspan><tspan x="0" dy="1.1em">capabilities and</tspan><tspan x="0" dy="1.1em">scale</tspan></text></g></g></g><g class="taskWrapper" transform="translate(600, 50)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line-1" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">June 2020</tspan></text></g></g></g><g class="lineWrapper"><line x1="695" y1="115.815625" x2="695" y2="669.8781127929688" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-1-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(600, 250)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line-1" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">GPT-3 available</tspan><tspan x="0" dy="1.1em">through OpenAI API</tspan></text></g></g></g><g class="eventWrapper" transform="translate(600, 323.4156234741211)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-1" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Still a completion</tspan><tspan x="0" dy="1.1em">model, not</tspan><tspan x="0" dy="1.1em">instruction-tuned</tspan></text></g></g></g><g class="taskWrapper" transform="translate(800, 50)"><g class="timeline-node section-2"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line-2" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">2021</tspan></text></g></g></g><g class="lineWrapper"><line x1="895" y1="115.815625" x2="895" y2="669.8781127929688" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-1-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(800, 250)"><g class="timeline-node section-2"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line-2" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">InstructGPT</tspan><tspan x="0" dy="1.1em">Development</tspan></text></g></g></g><g class="eventWrapper" transform="translate(800, 323.4156234741211)"><g class="timeline-node section-2"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line-2" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Built on GPT-3 with</tspan><tspan x="0" dy="1.1em">RLHF fine-tuning</tspan></text></g></g></g><g class="eventWrapper" transform="translate(800, 396.8312469482422)"><g class="timeline-node section-2"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 93.61562042236328 v-88.61562042236328 q0,-5 5,-5 h180 q5,0 5,5 v93.61562042236328 H0 Z"></path><line class="node-line-2" x1="0" y1="98.61562042236328" x2="190" y2="98.61562042236328"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Trained to follow</tspan><tspan x="0" dy="1.1em">instructions and</tspan><tspan x="0" dy="1.1em">understand user</tspan><tspan x="0" dy="1.1em">intent</tspan></text></g></g></g><g class="eventWrapper" transform="translate(800, 505.4468673706055)"><g class="timeline-node section-2"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line-2" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Key innovation</tspan><tspan x="0" dy="1.1em">enabling ChatGPT</tspan></text></g></g></g><g class="taskWrapper" transform="translate(1000, 50)"><g class="timeline-node section-3"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line-3" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Jan 2021</tspan></text></g></g></g><g class="lineWrapper"><line x1="1095" y1="115.815625" x2="1095" y2="669.8781127929688" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-1-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(1000, 250)"><g class="timeline-node section-3"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line-3" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Anthropic Founded</tspan></text></g></g></g><g class="eventWrapper" transform="translate(1000, 310)"><g class="timeline-node section-3"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 93.61562042236328 v-88.61562042236328 q0,-5 5,-5 h180 q5,0 5,5 v93.61562042236328 H0 Z"></path><line class="node-line-3" x1="0" y1="98.61562042236328" x2="190" y2="98.61562042236328"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Founded by Dario &amp;</tspan><tspan x="0" dy="1.1em">Daniela Amodei with</tspan><tspan x="0" dy="1.1em">~7 senior OpenAI</tspan><tspan x="0" dy="1.1em">employees</tspan></text></g></g></g><g class="eventWrapper" transform="translate(1000, 418.6156204223633)"><g class="timeline-node section-3"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-3" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Dario led GPT-2/3</tspan><tspan x="0" dy="1.1em">development and</tspan><tspan x="0" dy="1.1em">co-invented RLHF</tspan></text></g></g></g><g class="taskWrapper" transform="translate(1200, 50)"><g class="timeline-node section-4"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line-4" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Nov 2022</tspan></text></g></g></g><g class="lineWrapper"><line x1="1295" y1="115.815625" x2="1295" y2="669.8781127929688" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-1-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(1200, 250)"><g class="timeline-node section-4"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line-4" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">ChatGPT Launch</tspan></text></g></g></g><g class="eventWrapper" transform="translate(1200, 310)"><g class="timeline-node section-4"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line-4" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Built on GPT-3.5</tspan><tspan x="0" dy="1.1em">using RLHF</tspan></text></g></g></g><g class="eventWrapper" transform="translate(1200, 383.4156234741211)"><g class="timeline-node section-4"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line-4" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">1M+ users in 5 days</tspan></text></g></g></g><g class="eventWrapper" transform="translate(1200, 443.4156234741211)"><g class="timeline-node section-4"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-4" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Sparked widespread</tspan><tspan x="0" dy="1.1em">interest in generative</tspan><tspan x="0" dy="1.1em">AI</tspan></text></g></g></g><g class="lineWrapper"><line x1="150" y1="165.815625" x2="1640" y2="165.815625" stroke-width="4" stroke="black" marker-end="url(#mermaid-figure-1-arrowhead)"></line></g>
+</svg>
 </div>
 <p></p></figure><p></p>
 </div>
@@ -486,12 +459,12 @@ Great question! On your next trip to Paris, you can start by visiting the iconic
 </section></section>
 <section id="demo" class="title-slide slide level1 center">
 <h1>Demo</h1>
-<p>Base vs.&nbsp;Instruction-Tuned Model notebook in Colab</p>
+<p>Completion vs.&nbsp;Instruction-Tuned Model notebook in Codetto</p>
 </section>
 
 <section id="hands-on" class="title-slide slide level1 center">
 <h1>Hands-On</h1>
-<p>Experiment with your own phrases in the instruction-tuned.ipynb notebook.</p>
+<p>Experiment with your own phrases in the “Completion vs.&nbsp;Instruction-Tuned Models” notebook.</p>
 <p>Where is the base model similar? Where does instruction-tuned make a difference?</p>
 </section>
 
@@ -502,27 +475,15 @@ Great question! On your next trip to Paris, you can start by visiting the iconic
 </section>
 <section id="model-evolution-gpt-3.5-onwards" class="slide level2">
 <h2>Model Evolution (GPT 3.5 onwards)</h2>
-<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class=""><p></p>
 <div>
-<pre class="mermaid mermaid-js">timeline
-    Nov 2022 : ChatGPT Launch
-                  : Built on GPT-3.5 using RLHF
-                  : 1M+ users in 5 days
-                  : Sparked widespread interest in generative AI
-
-    Feb 2023 : Llama 1 Released
-                  : Meta's LLaMA (7B, 13B, 33B, 65B parameters)
-                  : 13B model exceeded GPT-3 (175B) on most benchmarks
-                  : Text completion only (Alpaca fine-tune added instructions)
-
-    Jul 2023 : Llama 2 Released
-              : Available in 7B, 13B, 70B sizes
-              : Trained on 40% more data than Llama 1
-              : First open-weights Llama for commercial use
-</pre>
+<svg id="mermaid-figure-2" width="960" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; display: block; margin: auto auto auto auto" viewbox="100 0 990 702.2781372070312" role="graphics-document document" aria-roledescription="timeline" height="480">
+<style>#mermaid-figure-2{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-figure-2 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-figure-2 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-figure-2 .error-icon{fill:#552222;}#mermaid-figure-2 .error-text{fill:#552222;stroke:#552222;}#mermaid-figure-2 .edge-thickness-normal{stroke-width:1px;}#mermaid-figure-2 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-figure-2 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-figure-2 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-figure-2 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-figure-2 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-figure-2 .marker{fill:#666;stroke:#666;}#mermaid-figure-2 .marker.cross{stroke:#666;}#mermaid-figure-2 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-figure-2 p{margin:0;}#mermaid-figure-2 .edge{stroke-width:3;}#mermaid-figure-2 .section--1 rect,#mermaid-figure-2 .section--1 path,#mermaid-figure-2 .section--1 circle,#mermaid-figure-2 .section--1 path{fill:#555;}#mermaid-figure-2 .section--1 text{fill:#F4F4F4;}#mermaid-figure-2 .node-icon--1{font-size:40px;color:#F4F4F4;}#mermaid-figure-2 .section-edge--1{stroke:#555;}#mermaid-figure-2 .edge-depth--1{stroke-width:17;}#mermaid-figure-2 .section--1 line{stroke:#aaaaaa;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#F4F4F4;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-0 rect,#mermaid-figure-2 .section-0 path,#mermaid-figure-2 .section-0 circle,#mermaid-figure-2 .section-0 path{fill:#F4F4F4;}#mermaid-figure-2 .section-0 text{fill:#333;}#mermaid-figure-2 .node-icon-0{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-0{stroke:#F4F4F4;}#mermaid-figure-2 .edge-depth-0{stroke-width:14;}#mermaid-figure-2 .section-0 line{stroke:#0b0b0b;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-1 rect,#mermaid-figure-2 .section-1 path,#mermaid-figure-2 .section-1 circle,#mermaid-figure-2 .section-1 path{fill:#555;}#mermaid-figure-2 .section-1 text{fill:#F4F4F4;}#mermaid-figure-2 .node-icon-1{font-size:40px;color:#F4F4F4;}#mermaid-figure-2 .section-edge-1{stroke:#555;}#mermaid-figure-2 .edge-depth-1{stroke-width:11;}#mermaid-figure-2 .section-1 line{stroke:#aaaaaa;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#F4F4F4;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-2 rect,#mermaid-figure-2 .section-2 path,#mermaid-figure-2 .section-2 circle,#mermaid-figure-2 .section-2 path{fill:#BBB;}#mermaid-figure-2 .section-2 text{fill:#333;}#mermaid-figure-2 .node-icon-2{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-2{stroke:#BBB;}#mermaid-figure-2 .edge-depth-2{stroke-width:8;}#mermaid-figure-2 .section-2 line{stroke:#444444;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-3 rect,#mermaid-figure-2 .section-3 path,#mermaid-figure-2 .section-3 circle,#mermaid-figure-2 .section-3 path{fill:#777;}#mermaid-figure-2 .section-3 text{fill:#333;}#mermaid-figure-2 .node-icon-3{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-3{stroke:#777;}#mermaid-figure-2 .edge-depth-3{stroke-width:5;}#mermaid-figure-2 .section-3 line{stroke:#888888;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-4 rect,#mermaid-figure-2 .section-4 path,#mermaid-figure-2 .section-4 circle,#mermaid-figure-2 .section-4 path{fill:#999;}#mermaid-figure-2 .section-4 text{fill:#333;}#mermaid-figure-2 .node-icon-4{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-4{stroke:#999;}#mermaid-figure-2 .edge-depth-4{stroke-width:2;}#mermaid-figure-2 .section-4 line{stroke:#666666;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-5 rect,#mermaid-figure-2 .section-5 path,#mermaid-figure-2 .section-5 circle,#mermaid-figure-2 .section-5 path{fill:#DDD;}#mermaid-figure-2 .section-5 text{fill:#333;}#mermaid-figure-2 .node-icon-5{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-5{stroke:#DDD;}#mermaid-figure-2 .edge-depth-5{stroke-width:-1;}#mermaid-figure-2 .section-5 line{stroke:#222222;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-6 rect,#mermaid-figure-2 .section-6 path,#mermaid-figure-2 .section-6 circle,#mermaid-figure-2 .section-6 path{fill:#FFF;}#mermaid-figure-2 .section-6 text{fill:#333;}#mermaid-figure-2 .node-icon-6{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-6{stroke:#FFF;}#mermaid-figure-2 .edge-depth-6{stroke-width:-4;}#mermaid-figure-2 .section-6 line{stroke:#000000;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-7 rect,#mermaid-figure-2 .section-7 path,#mermaid-figure-2 .section-7 circle,#mermaid-figure-2 .section-7 path{fill:#DDD;}#mermaid-figure-2 .section-7 text{fill:#333;}#mermaid-figure-2 .node-icon-7{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-7{stroke:#DDD;}#mermaid-figure-2 .edge-depth-7{stroke-width:-7;}#mermaid-figure-2 .section-7 line{stroke:#222222;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-8 rect,#mermaid-figure-2 .section-8 path,#mermaid-figure-2 .section-8 circle,#mermaid-figure-2 .section-8 path{fill:#BBB;}#mermaid-figure-2 .section-8 text{fill:#333;}#mermaid-figure-2 .node-icon-8{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-8{stroke:#BBB;}#mermaid-figure-2 .edge-depth-8{stroke-width:-10;}#mermaid-figure-2 .section-8 line{stroke:#444444;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-9 rect,#mermaid-figure-2 .section-9 path,#mermaid-figure-2 .section-9 circle,#mermaid-figure-2 .section-9 path{fill:#999;}#mermaid-figure-2 .section-9 text{fill:#333;}#mermaid-figure-2 .node-icon-9{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-9{stroke:#999;}#mermaid-figure-2 .edge-depth-9{stroke-width:-13;}#mermaid-figure-2 .section-9 line{stroke:#666666;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-10 rect,#mermaid-figure-2 .section-10 path,#mermaid-figure-2 .section-10 circle,#mermaid-figure-2 .section-10 path{fill:#777;}#mermaid-figure-2 .section-10 text{fill:#333;}#mermaid-figure-2 .node-icon-10{font-size:40px;color:#333;}#mermaid-figure-2 .section-edge-10{stroke:#777;}#mermaid-figure-2 .edge-depth-10{stroke-width:-16;}#mermaid-figure-2 .section-10 line{stroke:#888888;stroke-width:3;}#mermaid-figure-2 .lineWrapper line{stroke:#333;}#mermaid-figure-2 .disabled,#mermaid-figure-2 .disabled circle,#mermaid-figure-2 .disabled text{fill:lightgray;}#mermaid-figure-2 .disabled text{fill:#efefef;}#mermaid-figure-2 .section-root rect,#mermaid-figure-2 .section-root path,#mermaid-figure-2 .section-root circle{fill:hsl(0, 0%, 70.6862745098%);}#mermaid-figure-2 .section-root text{fill:#333;}#mermaid-figure-2 .icon-container{height:100%;display:flex;justify-content:center;align-items:center;}#mermaid-figure-2 .edge{fill:none;}#mermaid-figure-2 .eventWrapper{filter:brightness(120%);}#mermaid-figure-2 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+<g></g><g></g><defs><marker id="mermaid-figure-2-arrowhead" refx="5" refy="2" markerwidth="6" markerheight="4" orient="auto"><path d="M 0,0 V 4 L6,2 Z"></path></marker></defs><g class="taskWrapper" transform="translate(200, 50)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line--1" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Nov 2022</tspan></text></g></g></g><g class="lineWrapper"><line x1="295" y1="115.815625" x2="295" y2="652.2781143188477" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-2-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(200, 250)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line--1" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">ChatGPT Launch</tspan></text></g></g></g><g class="eventWrapper" transform="translate(200, 310)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line--1" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Built on GPT-3.5</tspan><tspan x="0" dy="1.1em">using RLHF</tspan></text></g></g></g><g class="eventWrapper" transform="translate(200, 383.4156234741211)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line--1" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">1M+ users in 5 days</tspan></text></g></g></g><g class="eventWrapper" transform="translate(200, 443.4156234741211)"><g class="timeline-node section--1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line--1" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Sparked widespread</tspan><tspan x="0" dy="1.1em">interest in generative</tspan><tspan x="0" dy="1.1em">AI</tspan></text></g></g></g><g class="taskWrapper" transform="translate(400, 50)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line-0" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Feb 2023</tspan></text></g></g></g><g class="lineWrapper"><line x1="495" y1="115.815625" x2="495" y2="652.2781143188477" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-2-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(400, 250)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line-0" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Llama 1 Released</tspan></text></g></g></g><g class="eventWrapper" transform="translate(400, 310)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-0" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Meta’s LLaMA (7B,</tspan><tspan x="0" dy="1.1em">13B, 33B, 65B</tspan><tspan x="0" dy="1.1em">parameters)</tspan></text></g></g></g><g class="eventWrapper" transform="translate(400, 401.0156219482422)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 93.61562042236328 v-88.61562042236328 q0,-5 5,-5 h180 q5,0 5,5 v93.61562042236328 H0 Z"></path><line class="node-line-0" x1="0" y1="98.61562042236328" x2="190" y2="98.61562042236328"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">13B model</tspan><tspan x="0" dy="1.1em">exceeded GPT-3</tspan><tspan x="0" dy="1.1em">(175B) on most</tspan><tspan x="0" dy="1.1em">benchmarks</tspan></text></g></g></g><g class="eventWrapper" transform="translate(400, 509.6312423706055)"><g class="timeline-node section-0"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-0" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Text completion only</tspan><tspan x="0" dy="1.1em">(Alpaca fine-tune</tspan><tspan x="0" dy="1.1em">added instructions)</tspan></text></g></g></g><g class="taskWrapper" transform="translate(600, 50)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 60.815625 v-55.815625 q0,-5 5,-5 h180 q5,0 5,5 v60.815625 H0 Z"></path><line class="node-line-1" x1="0" y1="65.815625" x2="190" y2="65.815625"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Jul 2023</tspan></text></g></g></g><g class="lineWrapper"><line x1="695" y1="115.815625" x2="695" y2="652.2781143188477" stroke-width="2" stroke="black" marker-end="url(#mermaid-figure-2-arrowhead)" stroke-dasharray="5,5"></line></g><g class="eventWrapper" transform="translate(600, 250)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 45 v-40 q0,-5 5,-5 h180 q5,0 5,5 v45 H0 Z"></path><line class="node-line-1" x1="0" y1="50" x2="190" y2="50"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Llama 2 Released</tspan></text></g></g></g><g class="eventWrapper" transform="translate(600, 310)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 58.41562347412109 v-53.41562347412109 q0,-5 5,-5 h180 q5,0 5,5 v58.41562347412109 H0 Z"></path><line class="node-line-1" x1="0" y1="63.41562347412109" x2="190" y2="63.41562347412109"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Available in 7B, 13B,</tspan><tspan x="0" dy="1.1em">70B sizes</tspan></text></g></g></g><g class="eventWrapper" transform="translate(600, 383.4156234741211)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-1" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">Trained on 40%</tspan><tspan x="0" dy="1.1em">more data than</tspan><tspan x="0" dy="1.1em">Llama 1</tspan></text></g></g></g><g class="eventWrapper" transform="translate(600, 474.4312454223633)"><g class="timeline-node section-1"><g><path id="node-undefined" class="node-bkg node-undefined" d="M0 76.01562194824218 v-71.01562194824218 q0,-5 5,-5 h180 q5,0 5,5 v76.01562194824218 H0 Z"></path><line class="node-line-1" x1="0" y1="81.01562194824218" x2="190" y2="81.01562194824218"></line></g><g transform="translate(95, 10)"><text dy="1em" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle"><tspan x="0" dy="1em">First open-weights</tspan><tspan x="0" dy="1.1em">Llama for</tspan><tspan x="0" dy="1.1em">commercial use</tspan></text></g></g></g><g class="lineWrapper"><line x1="150" y1="165.815625" x2="1040" y2="165.815625" stroke-width="4" stroke="black" marker-end="url(#mermaid-figure-2-arrowhead)"></line></g>
+</svg>
 </div>
 <p></p></figure><p></p>
 </div>
@@ -606,7 +567,7 @@ Great question! On your next trip to Paris, you can start by visiting the iconic
 </section></section>
 <section id="hands-on-1" class="title-slide slide level1 center">
 <h1>Hands-On</h1>
-<p>In instruction-tuned.ipynb, explore swapping out Qwen-2.5 (base and instruct) for different models from HF</p>
+<p>TBD: In instruction-tuned.ipynb, explore swapping out Qwen-2.5 (base and instruct) for different models from HF</p>
 </section>
 
 <section>
@@ -1011,12 +972,12 @@ Body:
 </section></section>
 <section id="demo-3" class="title-slide slide level1 center">
 <h1>Demo</h1>
-<p>OpenRouter overview and notebook</p>
+<p>“Chat Completions with OpenRouter” notebook</p>
 </section>
 
 <section id="hands-on-2" class="title-slide slide level1 center">
 <h1>Hands-On</h1>
-<p>Register for an OpenRouter account, create an API key, import into the OpenRouter Notebook (chat-completion-openrouter.ipynb) and experiment with different models</p>
+<p>Register for an OpenRouter account, create an API key, import into the “Chat Completions with OpenRouter” Notebook and experiment with different models</p>
 </section>
 
 <section>
@@ -1223,13 +1184,13 @@ Paris, France has GPS coordinates of 48.8566, 2.3522</code></pre>
 </section></section>
 <section id="demo-4" class="title-slide slide level1 center">
 <h1>Demo</h1>
-<p>Token Streaming and Structured Outputs</p>
+<p>“Token Streaming” and “Structured Outputs” notebooks on Codetto</p>
 </section>
 
 <section id="hands-on-3" class="title-slide slide level1 center">
 <h1>Hands-On</h1>
-<p>Investigate token-streaming.ipynb and structured-outputs.ipynb.</p>
-<p>Try creating changing the prompt and returning a different schema. Bonus points for a nested schema!</p>
+<p>Investigate “Token Streaming” and “Structured Outputs” notebooks.</p>
+<p>Change the prompt and return a completely different schema. Bonus points for a nested schema!</p>
 </section>
 
 <section>
@@ -1293,66 +1254,32 @@ Paris, France has GPS coordinates of 48.8566, 2.3522</code></pre>
 </div>
 </div>
 </section>
-<section id="example-1-basic-interface-1" class="slide level2">
-<h2>Example 1: Basic Interface</h2>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/CS-394/CS-394/modules/02/notebooks/gradio.ipynb" data-notebook-title="Gradio with OpenAI API (via OpenRouter)" data-notebook-cellid="example-1">
-<div id="example-1" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-stdout">
-<pre><code>* Running on local URL:  http://127.0.0.1:7862
-* To create a public link, set `share=True` in `launch()`.</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div><iframe src="http://127.0.0.1:7862/" width="100%" height="500" allow="autoplay; camera; microphone; clipboard-read; clipboard-write;" frameborder="0" allowfullscreen=""></iframe></div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code></code></pre>
-</div>
-</div>
-</div>
-</section>
 <section id="example-2-basic-chat-interface" class="slide level2">
 <h2>Example 2: Basic Chat Interface</h2>
 <div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/CS-394/CS-394/modules/02/notebooks/gradio.ipynb" data-notebook-title="Gradio with OpenAI API (via OpenRouter)" data-notebook-cellid="example-2">
 <div id="example-2" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-label="1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
-<span id="cb28-2"><a aria-label="2"></a></span>
-<span id="cb28-3"><a aria-label="3"></a><span class="kw">def</span> chat_with_history(message, history):</span>
-<span id="cb28-4"><a aria-label="4"></a>    <span class="co"># Add current message</span></span>
-<span id="cb28-5"><a aria-label="5"></a>    messages <span class="op">=</span> history <span class="op">+</span> [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: message}]</span>
-<span id="cb28-6"><a aria-label="6"></a>    </span>
-<span id="cb28-7"><a aria-label="7"></a>    <span class="co"># Get response from API</span></span>
-<span id="cb28-8"><a aria-label="8"></a>    response <span class="op">=</span> client.chat.completions.create(</span>
-<span id="cb28-9"><a aria-label="9"></a>        model<span class="op">=</span><span class="st">'openai/gpt-5.2-chat'</span>,</span>
-<span id="cb28-10"><a aria-label="10"></a>        messages<span class="op">=</span>messages,</span>
-<span id="cb28-11"><a aria-label="11"></a>    )</span>
-<span id="cb28-12"><a aria-label="12"></a>    </span>
-<span id="cb28-13"><a aria-label="13"></a>    <span class="cf">return</span> response.choices[<span class="dv">0</span>].message.content</span>
-<span id="cb28-14"><a aria-label="14"></a></span>
-<span id="cb28-15"><a aria-label="15"></a><span class="co"># Create a chat interface</span></span>
-<span id="cb28-16"><a aria-label="16"></a>demo <span class="op">=</span> gr.ChatInterface(</span>
-<span id="cb28-17"><a aria-label="17"></a>    fn<span class="op">=</span>chat_with_history,</span>
-<span id="cb28-18"><a aria-label="18"></a>    title<span class="op">=</span><span class="st">"Basic Chat with Conversation History"</span>,</span>
-<span id="cb28-19"><a aria-label="19"></a>    <span class="bu">type</span><span class="op">=</span><span class="st">"messages"</span></span>
-<span id="cb28-20"><a aria-label="20"></a>)</span>
-<span id="cb28-21"><a aria-label="21"></a></span>
-<span id="cb28-22"><a aria-label="22"></a>demo.launch()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</section>
-<section id="example-2-basic-chat-interface-1" class="slide level2">
-<h2>Example 2: Basic Chat Interface</h2>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/CS-394/CS-394/modules/02/notebooks/gradio.ipynb" data-notebook-title="Gradio with OpenAI API (via OpenRouter)" data-notebook-cellid="example-2">
-<div id="example-2" class="cell" data-execution_count="8">
-<div class="cell-output cell-output-stdout">
-<pre><code>* Running on local URL:  http://127.0.0.1:7863
-* To create a public link, set `share=True` in `launch()`.</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div><iframe src="http://127.0.0.1:7863/" width="100%" height="500" allow="autoplay; camera; microphone; clipboard-read; clipboard-write;" frameborder="0" allowfullscreen=""></iframe></div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code></code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-label="1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
+<span id="cb26-2"><a aria-label="2"></a></span>
+<span id="cb26-3"><a aria-label="3"></a><span class="kw">def</span> chat_with_history(message, history):</span>
+<span id="cb26-4"><a aria-label="4"></a>    <span class="co"># Add current message</span></span>
+<span id="cb26-5"><a aria-label="5"></a>    messages <span class="op">=</span> history <span class="op">+</span> [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: message}]</span>
+<span id="cb26-6"><a aria-label="6"></a>    </span>
+<span id="cb26-7"><a aria-label="7"></a>    <span class="co"># Get response from API</span></span>
+<span id="cb26-8"><a aria-label="8"></a>    response <span class="op">=</span> client.chat.completions.create(</span>
+<span id="cb26-9"><a aria-label="9"></a>        model<span class="op">=</span><span class="st">'openai/gpt-5.2-chat'</span>,</span>
+<span id="cb26-10"><a aria-label="10"></a>        messages<span class="op">=</span>messages,</span>
+<span id="cb26-11"><a aria-label="11"></a>    )</span>
+<span id="cb26-12"><a aria-label="12"></a>    </span>
+<span id="cb26-13"><a aria-label="13"></a>    <span class="cf">return</span> response.choices[<span class="dv">0</span>].message.content</span>
+<span id="cb26-14"><a aria-label="14"></a></span>
+<span id="cb26-15"><a aria-label="15"></a><span class="co"># Create a chat interface</span></span>
+<span id="cb26-16"><a aria-label="16"></a>demo <span class="op">=</span> gr.ChatInterface(</span>
+<span id="cb26-17"><a aria-label="17"></a>    fn<span class="op">=</span>chat_with_history,</span>
+<span id="cb26-18"><a aria-label="18"></a>    title<span class="op">=</span><span class="st">"Basic Chat with Conversation History"</span>,</span>
+<span id="cb26-19"><a aria-label="19"></a>    <span class="bu">type</span><span class="op">=</span><span class="st">"messages"</span></span>
+<span id="cb26-20"><a aria-label="20"></a>)</span>
+<span id="cb26-21"><a aria-label="21"></a></span>
+<span id="cb26-22"><a aria-label="22"></a>demo.launch()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1360,63 +1287,83 @@ Paris, France has GPS coordinates of 48.8566, 2.3522</code></pre>
 <h2>Example 3: Streaming Chat Interface</h2>
 <div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/CS-394/CS-394/modules/02/notebooks/gradio.ipynb" data-notebook-title="Gradio with OpenAI API (via OpenRouter)" data-notebook-cellid="example-3">
 <div id="example-3" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-label="1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
-<span id="cb31-2"><a aria-label="2"></a></span>
-<span id="cb31-3"><a aria-label="3"></a><span class="kw">def</span> chat_with_streaming(message, history):</span>
-<span id="cb31-4"><a aria-label="4"></a>    messages <span class="op">=</span> history <span class="op">+</span> [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: message}]</span>
-<span id="cb31-5"><a aria-label="5"></a>    </span>
-<span id="cb31-6"><a aria-label="6"></a>    <span class="co"># Stream the response</span></span>
-<span id="cb31-7"><a aria-label="7"></a>    stream <span class="op">=</span> client.chat.completions.create(</span>
-<span id="cb31-8"><a aria-label="8"></a>        model<span class="op">=</span><span class="st">'openai/gpt-5.2-chat'</span>,</span>
-<span id="cb31-9"><a aria-label="9"></a>        messages<span class="op">=</span>messages,</span>
-<span id="cb31-10"><a aria-label="10"></a>        stream<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb31-11"><a aria-label="11"></a>    )</span>
-<span id="cb31-12"><a aria-label="12"></a>    </span>
-<span id="cb31-13"><a aria-label="13"></a>    response_text <span class="op">=</span> <span class="st">""</span></span>
-<span id="cb31-14"><a aria-label="14"></a>    <span class="cf">for</span> chunk <span class="kw">in</span> stream:</span>
-<span id="cb31-15"><a aria-label="15"></a>        <span class="cf">if</span> chunk.choices[<span class="dv">0</span>].delta.content <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
-<span id="cb31-16"><a aria-label="16"></a>            token <span class="op">=</span> chunk.choices[<span class="dv">0</span>].delta.content</span>
-<span id="cb31-17"><a aria-label="17"></a>            response_text <span class="op">+=</span> token</span>
-<span id="cb31-18"><a aria-label="18"></a>            <span class="cf">yield</span> response_text</span>
-<span id="cb31-19"><a aria-label="19"></a></span>
-<span id="cb31-20"><a aria-label="20"></a><span class="co"># Create streaming chat interface</span></span>
-<span id="cb31-21"><a aria-label="21"></a>demo <span class="op">=</span> gr.ChatInterface(</span>
-<span id="cb31-22"><a aria-label="22"></a>    fn<span class="op">=</span>chat_with_streaming,</span>
-<span id="cb31-23"><a aria-label="23"></a>    title<span class="op">=</span><span class="st">"AI Chat with Streaming"</span>,</span>
-<span id="cb31-24"><a aria-label="24"></a>    <span class="bu">type</span><span class="op">=</span><span class="st">"messages"</span></span>
-<span id="cb31-25"><a aria-label="25"></a>)</span>
-<span id="cb31-26"><a aria-label="26"></a></span>
-<span id="cb31-27"><a aria-label="27"></a>demo.launch()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-label="1"></a><span class="im">import</span> gradio <span class="im">as</span> gr</span>
+<span id="cb27-2"><a aria-label="2"></a></span>
+<span id="cb27-3"><a aria-label="3"></a><span class="kw">def</span> chat_with_streaming(message, history):</span>
+<span id="cb27-4"><a aria-label="4"></a>    messages <span class="op">=</span> history <span class="op">+</span> [{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: message}]</span>
+<span id="cb27-5"><a aria-label="5"></a>    </span>
+<span id="cb27-6"><a aria-label="6"></a>    <span class="co"># Stream the response</span></span>
+<span id="cb27-7"><a aria-label="7"></a>    stream <span class="op">=</span> client.chat.completions.create(</span>
+<span id="cb27-8"><a aria-label="8"></a>        model<span class="op">=</span><span class="st">'openai/gpt-5.2-chat'</span>,</span>
+<span id="cb27-9"><a aria-label="9"></a>        messages<span class="op">=</span>messages,</span>
+<span id="cb27-10"><a aria-label="10"></a>        stream<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb27-11"><a aria-label="11"></a>    )</span>
+<span id="cb27-12"><a aria-label="12"></a>    </span>
+<span id="cb27-13"><a aria-label="13"></a>    response_text <span class="op">=</span> <span class="st">""</span></span>
+<span id="cb27-14"><a aria-label="14"></a>    <span class="cf">for</span> chunk <span class="kw">in</span> stream:</span>
+<span id="cb27-15"><a aria-label="15"></a>        <span class="cf">if</span> chunk.choices[<span class="dv">0</span>].delta.content <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb27-16"><a aria-label="16"></a>            token <span class="op">=</span> chunk.choices[<span class="dv">0</span>].delta.content</span>
+<span id="cb27-17"><a aria-label="17"></a>            response_text <span class="op">+=</span> token</span>
+<span id="cb27-18"><a aria-label="18"></a>            <span class="cf">yield</span> response_text</span>
+<span id="cb27-19"><a aria-label="19"></a></span>
+<span id="cb27-20"><a aria-label="20"></a><span class="co"># Create streaming chat interface</span></span>
+<span id="cb27-21"><a aria-label="21"></a>demo <span class="op">=</span> gr.ChatInterface(</span>
+<span id="cb27-22"><a aria-label="22"></a>    fn<span class="op">=</span>chat_with_streaming,</span>
+<span id="cb27-23"><a aria-label="23"></a>    title<span class="op">=</span><span class="st">"AI Chat with Streaming"</span>,</span>
+<span id="cb27-24"><a aria-label="24"></a>    <span class="bu">type</span><span class="op">=</span><span class="st">"messages"</span></span>
+<span id="cb27-25"><a aria-label="25"></a>)</span>
+<span id="cb27-26"><a aria-label="26"></a></span>
+<span id="cb27-27"><a aria-label="27"></a>demo.launch()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
-<section id="example-3-streaming-chat-interface-1" class="slide level2">
-<h2>Example 3: Streaming Chat Interface</h2>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/CS-394/CS-394/modules/02/notebooks/gradio.ipynb" data-notebook-title="Gradio with OpenAI API (via OpenRouter)" data-notebook-cellid="example-3">
-<div id="example-3" class="cell" data-execution_count="9">
-<div class="cell-output cell-output-stdout">
-<pre><code>* Running on local URL:  http://127.0.0.1:7864
-* To create a public link, set `share=True` in `launch()`.</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div><iframe src="http://127.0.0.1:7864/" width="100%" height="500" allow="autoplay; camera; microphone; clipboard-read; clipboard-write;" frameborder="0" allowfullscreen=""></iframe></div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="9">
-<pre><code></code></pre>
-</div>
-</div>
-</div>
+<section id="setting-up-gradio" class="slide level2">
+<h2>Setting up Gradio</h2>
+<ul>
+<li class="fragment">Gradio doesn’t work well in notebooks, so need to run it locally</li>
+<li class="fragment">To do this, we need to install and setup Python (we’ll use <code>uv</code>)</li>
+<li class="fragment">And provide an API key from OpenRouter (using a <code>.env</code> file)</li>
+</ul>
+</section>
+<section id="installing-uv" class="slide level2">
+<h2>Installing UV</h2>
+<ul>
+<li class="fragment">An extremely fast Python package and project manager, written in Rust.</li>
+<li class="fragment">Mac/Linux:
+<ul>
+<li class="fragment"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></li>
+</ul></li>
+<li class="fragment">Windows:
+<ul>
+<li class="fragment"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></li>
+</ul></li>
+</ul>
+</section>
+<section id="env-files" class="slide level2">
+<h2>.env Files</h2>
+<ul>
+<li class="fragment">Standard way of providing environment variables in code</li>
+<li class="fragment">.env file
+<ul>
+<li class="fragment">Format: <code>MY_SECRET=12345abc</code></li>
+</ul></li>
+<li class="fragment">Use <code>dotenv</code> Python library to read the <code>.env</code> file</li>
+<li class="fragment">Never, ever, check in .env files to source control
+<ul>
+<li class="fragment">Always exclude with <code>.gitignore</code></li>
+</ul></li>
+</ul>
 </section></section>
 <section id="demo-5" class="title-slide slide level1 center">
 <h1>Demo</h1>
-<p>Gradio Demo Notebook</p>
-<p>Note: We’ll be using Gradio 5.x latest (vs.&nbsp;6.x) throughout the semester.</p>
+<p>Gradio 6.33 Demos</p>
 </section>
 
 <section id="hands-on-4" class="title-slide slide level1 center">
 <h1>Hands-On</h1>
-<p>Explore the three examples in gradio.ipynb.</p>
-<p>Try enabling share=True and sharing with others.</p>
+<p>Install UV, download the source in modules/02/code/gradio-demos, and create your .env file</p>
+<p>Run the three demos</p>
+<p>Try enabling <code>share=True</code> and sharing with others.</p>
 </section>
 
 <section>
@@ -1440,6 +1387,40 @@ Paris, France has GPS coordinates of 48.8566, 2.3522</code></pre>
 </section>
 <section id="references-1" class="slide level2">
 <h2>References</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: 'Inter', sans-serif;
+}
+
+.reveal {
+  font-size: 36px;
+}
+                                                                        
+.slide-background.blurred .slide-background-content {
+  filter: blur(8px);
+}
+.slide-background.darken .slide-background-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+#title-slide h1, #title-slide h2, #title-slide p, #title-slide .author,
+#title-slide .quarto-title-author-name, #title-slide .quarto-title-authors {
+  color: white !important;
+}
+.justify {
+  text-align: center;
+}
+.white, .white h1, .white h2, .white h3, .white p, .white li {
+  color: white !important;
+}
+.red, .red h1, .red h2, .red h3, .red p, .red li {
+  color:  #8B0000 !important;
+}
+</style>
 
 
 </section></section>
