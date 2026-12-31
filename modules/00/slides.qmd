@@ -116,22 +116,22 @@ logo: ../../theme/logos/DigiPen_RGB_Red.png
 
 ## AI policy
 
-- You may use AI tools to assist in understanding and completing course materials. 
-- Where used in weekly assignments and final projects, transcripts should be preserved and submitted as detailed in rubrics.
-- Where AI tools are used to assist with any part of an assignment, you must clearly cite the AI tool and explain how it was used.
+- You may use AI tools to assist in understanding and completing course materials
+- Where used in weekly assignments and final projects, transcripts should be preserved and submitted as detailed in rubrics
+- Where AI tools are used to assist with any part of an assignment, you must clearly cite the AI tool and explain how it was used
 
 ## My use of AI
 
-- I ask you to be open about how you use AI in your work, and I hold myself to the same standard.
+- I ask you to be open about how you use AI in your work, and I hold myself to the same standard
 - I use AI to help me prepare course materials:
-  - They help with spelling and grammar, structuring content, compiling resources, and drafting and refining supporting documents such as rubrics. 
+  - They help with spelling and grammar, structuring content, compiling resources, and drafting and refining supporting documents such as rubrics
 
 ## My use of AI
 
 - I don't use AI for creative direction: 
-  - The course's layout, what we cover, why it matters, and how it's taught are my decisions.
-  - I grade all work (inc. writing verbatim feedback) without the use of AI.
-- I review everything before it reaches you, and any mistakes are my own. 
+  - The course's layout, what we cover, why it matters, and how it's taught are my decisions
+  - I grade all work (inc. writing verbatim feedback) without the use of AI
+- I review everything before it reaches you, and any mistakes are my own 
 
 # Tools, Languages, and Hardware
 
