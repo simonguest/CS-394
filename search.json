@@ -5460,8 +5460,30 @@
     "objectID": "modules/00/slides.html#ai-policy",
     "href": "modules/00/slides.html#ai-policy",
     "title": "Welcome to CS-394/594!",
-    "section": "AI Policy",
-    "text": "AI Policy\n\nPermitted AI Usage\n\nYou may use AI tools to assist in understanding course materials\nIf AI is used to generate code, your must test and validate the code, must understand and be able to answer questions about the generated code, and include proper citations\nIf AI tools are used to assist with any part of an assignment, you must clearly cite the AI tool and explain how it was used",
+    "section": "AI policy",
+    "text": "AI policy\n\nYou may use AI tools to assist in understanding and completing course materials\nWhere used in weekly assignments and final projects, transcripts should be preserved and submitted as detailed in rubrics\nWhere AI tools are used to assist with any part of an assignment, you must clearly cite the AI tool and explain how it was used",
+    "crumbs": [
+      "**Welcome**",
+      "Slides"
+    ]
+  },
+  {
+    "objectID": "modules/00/slides.html#my-use-of-ai",
+    "href": "modules/00/slides.html#my-use-of-ai",
+    "title": "Welcome to CS-394/594!",
+    "section": "My use of AI",
+    "text": "My use of AI\n\nI ask you to be open about how you use AI in your work, and I hold myself to the same standard\nI use AI to help me prepare course materials:\n\nThey help with spelling and grammar, structuring content, compiling resources, and drafting and refining supporting documents such as rubrics",
+    "crumbs": [
+      "**Welcome**",
+      "Slides"
+    ]
+  },
+  {
+    "objectID": "modules/00/slides.html#my-use-of-ai-1",
+    "href": "modules/00/slides.html#my-use-of-ai-1",
+    "title": "Welcome to CS-394/594!",
+    "section": "My use of AI",
+    "text": "My use of AI\n\nI don’t use AI for creative direction:\n\nThe course’s layout, what we cover, why it matters, and how it’s taught are my decisions\nI grade all work (inc. writing verbatim feedback) without the use of AI\n\nI review everything before it reaches you, and any mistakes are my own",
     "crumbs": [
       "**Welcome**",
       "Slides"
